@@ -3,24 +3,24 @@
 
 @function fluid($max: 100, $min: 10, $isEndOfLaptop: false) {
   $maxViewportWidth: $container-desktop-width;
-  $minViewportWidth: 390;
+  $minViewportWidth: 360;
 
   @if $isEndOfLaptop {
     $minViewportWidth: $container-laptop-width;
   }
 
-  $maxSize: math.div($max, 16);
-  $minSize: math.div($min, 16);
-  $maxWidth: math.div($maxViewportWidth, 16);
-  $minWidth: math.div($minViewportWidth, 16);
+  $maxSize: $max;
+  $minSize: $min;
+  $maxWidth: $maxViewportWidth;
+  $minWidth: $minViewportWidth;
 
   $slope: math.div(($maxSize - $minSize), ($maxWidth - $minWidth));
   $yAxisIntersections: -$minWidth * $slope + $minSize;
 
   @return clamp(
-    #{$minSize * 1rem},
-    #{$yAxisIntersections * 1rem} + #{$slope * 100vw},
-    #{$maxSize * 1rem}
+    #{$minSize * 1px},
+    #{$yAxisIntersections * 1px} + #{$slope * 100vw},
+    #{$maxSize * 1px}
   );
 }
 

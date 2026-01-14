@@ -1,7 +1,7 @@
-$laptop: 1440px;
-$tablet: 1023px;
-$mobile: 767px;
-$mobile-s: 480px;
+$laptop: 1440.98px;
+$tablet: 1023.98px;
+$mobile: 767.98px;
+$mobile-s: 480.98px;
 
 @mixin laptop-above {
   @media (width > $laptop) {
@@ -47,6 +47,12 @@ $mobile-s: 480px;
 
 @mixin mobile-s {
   @media (width <= $mobile-s) {
+    @content;
+  }
+}
+
+@mixin bp-down($point) {
+  @media (width <= $point) {
     @content;
   }
 }

@@ -12,48 +12,44 @@ body {
   font-family: var(--font-family-base), sans-serif;
   color: var(--color-black);
   background-color: var(--color-white);
+  line-height: var(--line-height-base);
 }
 
 h1,
 .h1 {
-  @include fluid-text(58, 28);
+  @include fluid-text(48, 20);
 
   font-weight: 700;
 }
 
 h2,
 .h2 {
-  @include fluid-text(48, 24);
+  @include fluid-text(36, 24);
 
   font-weight: 700;
 }
 
 h3,
 .h3 {
-  @include fluid-text(38, 20);
+  @include fluid-text(28, 20);
 
   font-weight: 700;
+  line-height: 1.2;
+
+  @include mobile {
+    font-weight: 500;
+  }
 }
 
 h4,
 .h4 {
-  @include fluid-text(24, 18);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
 
-  font-weight: 400;
-}
-
-h5,
-.h5 {
-  @include fluid-text(22, 18);
-
-  font-weight: 400;
-}
-
-h6,
-.h6 {
-  @include fluid-text(20, 16);
-
-  font-weight: 400;
+  @include mobile-s {
+    font-size: 20px;
+  }
 }
 
 a,
@@ -70,7 +66,7 @@ a {
   color: inherit;
 
   @include hover {
-    color: var(--color-accent);
+    color: var(--color-hover);
   }
 
   &[class] {
@@ -80,4 +76,17 @@ a {
 
 :focus-visible {
   @include focus-visible;
+}
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
