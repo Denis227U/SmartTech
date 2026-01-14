@@ -1,0 +1,58 @@
+.button {
+  @include reset-button;
+
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: 0.3em;
+  height: var(--size-button);
+  min-width: var(--size-button);
+  border-radius: var(--border-radius-xs);
+  color: var(--color-gray-10);
+  padding-inline: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  user-select: none;
+
+  @include hover {
+    color: var(--color-hover);
+  }
+
+  & {
+    * {
+      pointer-events: none;
+    }
+  }
+
+  &--main {
+    color: var(--color-white);
+    background-color: var(--color-blue-50);
+
+    @include hover {
+      color: var(--color-white);
+      background-color: var(--color-blue-40);
+    }
+
+    &:disabled {
+      background-color: var(--color-gray-10);
+      pointer-events: none;
+    }
+  }
+
+  &--main-dark {
+    color: var(--color-white);
+    background-color: var(--color-blue-40);
+
+    @include hover {
+      color: var(--color-white);
+      background-color: var(--color-blue-20);
+    }
+  }
+
+  &.is-active:has(.icon--like) {
+    svg * {
+      fill: var(--color-red);
+      stroke: var(--color-red);
+    }
+  }
+}
