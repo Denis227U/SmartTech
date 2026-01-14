@@ -1,2 +1,306 @@
 .header {
+  --height-header-top: 80px;
+
+  // top
+  &__top {
+    height: var(--height-header-top);
+    display: grid;
+    grid-template-columns: var(--width-catalog) 1fr auto;
+    column-gap: 20px;
+    align-items: center;
+
+    @include tablet {
+      grid-template-columns: var(--width-catalog) auto;
+    }
+  }
+
+  &__contacts.contacts {
+    column-gap: 14px;
+
+    @include bp-down(1110px) {
+      @include hide;
+    }
+
+    @include tablet {
+      display: none;
+    }
+  }
+
+  &__actions {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    color: var(--color-gray-10);
+  }
+
+  &__search-button.button {
+    @include flex-center;
+
+    color: var(--color-gray-10);
+    height: var(--size-button);
+    gap: 10px;
+    border-bottom: var(--border-width-m) solid var(--color-gray-40);
+
+    &:not(:last-child) {
+      margin-right: 8px;
+    }
+
+    @include hover {
+      border-color: var(--color-blue-40);
+    }
+
+    @include tablet {
+      display: none;
+    }
+  }
+
+  &__user-menu {
+    // @include mobile {
+    //   display: none;
+    // }
+
+    &:not(:last-child) {
+      margin-right: 20px;
+    }
+
+    &-list {
+      display: flex;
+      align-items: center;
+    }
+
+    &-item {
+      &--cart {
+        @include tablet {
+          display: none;
+        }
+      }
+    }
+
+    &-link {
+      @include square(var(--size-button));
+      @include flex-center;
+
+      position: relative;
+
+      &-count {
+        display: none;
+      }
+
+      &.is-active {
+        .header__user-menu-link-count {
+          @include flex-center;
+
+          position: absolute;
+          top: 0;
+          right: 0;
+          height: 20px;
+          padding-inline: 4px;
+          min-width: 20px;
+          background-color: var(--color-blue-40);
+          border-radius: 50%;
+          color: var(--color-white);
+          font-size: 14px;
+        }
+      }
+    }
+  }
+
+  &__signin {
+    display: flex;
+    justify-content: end;
+    min-width: 100px;
+
+    &-button {
+      width: 100%;
+    }
+  }
+
+  &__profile {
+    --offset-profile-menu: calc(
+      (var(--height-header-top) - var(--size-button)) / 2 + var(--size-button)
+    );
+
+    position: relative;
+    z-index: calc(var(--catalog-filters-overlay) + 1);
+
+    &-button {
+      &.is-active {
+        color: var(--color-blue-40);
+
+        // svg * {
+        //   fill: inherit;
+        //   stroke: inherit;
+        // }
+      }
+
+      @include hover {
+        color: var(--color-blue-40);
+      }
+    }
+
+    &-menu {
+      @include hide;
+
+      // max-height: var(--height-catalog-container);
+      // overflow-y: auto;
+      position: absolute;
+      right: 0;
+      padding: 0;
+      top: var(--offset-profile-menu);
+      min-width: 280px;
+      border: none;
+      background-color: var(--color-white);
+      border-bottom-left-radius: var(--border-radius-m);
+      border-bottom-right-radius: var(--border-radius-m);
+
+      &.is-active {
+        @include show;
+      }
+    }
+
+    &-link,
+    &-signout {
+      display: inline-flex;
+      align-items: center;
+      width: 100%;
+      height: 54px;
+      padding-inline: 20px;
+      color: var(--color-black);
+      font-weight: 500;
+
+      @include hover {
+        color: var(--color-blue-40);
+      }
+    }
+
+    &-signout {
+      @include reset-button;
+
+      color: var(--color-red);
+
+      @include hover {
+        color: color-mix(in srgb, var(--color-red), white 30%);
+      }
+    }
+  }
+
+  // bottom
+  &__bottom {
+    background-color: var(--color-blue-10);
+
+    @include tablet {
+      display: none;
+    }
+  }
+
+  &__bottom-inner {
+    display: grid;
+    grid-template-columns: var(--width-catalog) 1fr;
+    align-items: center;
+    column-gap: fluid-to-laptop(24, 16);
+  }
+
+  &__catalog {
+    --height-header-bottom: 60px;
+    --height-catalog-container: calc(524px + 10px * 2);
+
+    position: relative;
+    z-index: calc(var(--catalog-filters-overlay) + 1);
+
+    &-button.button {
+      padding-inline: 24px;
+      width: 100%;
+      height: var(--height-header-bottom);
+      justify-content: start;
+      gap: 14px;
+      background-color: var(--color-blue-10);
+      color: var(--color-white);
+      border-radius: initial;
+      font-weight: 500;
+
+      &.is-active {
+        background-color: var(--color-blue-20);
+        color: var(--color-white);
+
+        svg * {
+          fill: inherit;
+          stroke: inherit;
+        }
+      }
+
+      @include hover {
+        background-color: var(--color-blue-20);
+        color: var(--color-white);
+      }
+
+      .icon {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    &-menu {
+      @include hide;
+
+      max-height: var(--height-catalog-container);
+      overflow-y: auto;
+      position: absolute;
+      left: 0;
+      padding: 0;
+      top: var(--height-header-bottom);
+      width: 100%;
+      border: none;
+      background-color: var(--color-blue-70);
+      padding-block: 8px;
+      border-bottom-left-radius: var(--border-radius-m);
+      border-bottom-right-radius: var(--border-radius-m);
+
+      @include bp-down(1340px) {
+        max-height: clamp(
+          396px,
+          calc(100vw * (150 / 317) - (28552px / 317)),
+          544px
+        );
+      }
+
+      &.is-active {
+        @include show;
+      }
+
+      &-link.button {
+        justify-content: start;
+        gap: 10px;
+        width: 100%;
+        height: auto;
+        min-height: var(--size-button);
+        padding-inline: 18px;
+        color: var(--color-black);
+        font-weight: 500;
+
+        @include hover {
+          color: var(--color-black);
+          background-color: #dae4ed;
+        }
+      }
+    }
+  }
+
+  &__secondary-menu {
+    &-list {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    &-link {
+      color: var(--color-white);
+      font-weight: 500;
+      font-size: 16px;
+
+      @include hover {
+        color: var(--color-orange-40);
+      }
+    }
+  }
 }

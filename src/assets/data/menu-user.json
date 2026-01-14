@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Перейти в просмотренные товары",
+    "iconName": "eye",
+    "href": "/",
+    "count": 0
+  },
+  {
+    "title": "Перейти в избранное",
+    "iconName": "like",
+    "href": "/",
+    "count": 4
+  },
+  {
+    "title": "Перейти в сравнение товаров",
+    "iconName": "compare",
+    "href": "/",
+    "count": 0
+  },
+  {
+    "title": "Перейти в корзину",
+    "iconName": "cart",
+    "href": "/",
+    "count": 0
+  }
+]

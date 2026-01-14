@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Гироскутеры",
+    "slug": "giroskutery",
+    "href": "/",
+    "imageSrc": "/images/categories/giroskutery.svg"
+  },
+  {
+    "name": "Электросамокаты",
+    "slug": "elektrosamokaty",
+    "href": "/",
+    "imageSrc": "/images/categories/elektrosamokaty.svg"
+  },
+  {
+    "name": "Моноколеса",
+    "slug": "monokolesa",
+    "href": "/",
+    "imageSrc": "/images/categories/monokolesa.svg"
+  },
+  {
+    "name": "Сигвеи и мини-сигвеи",
+    "slug": "sigvei-i-mini-sigvei",
+    "href": "/",
+    "imageSrc": "/images/categories/sigvei.svg"
+  },
+  {
+    "name": "Электроскутеры",
+    "slug": "elektroskutery",
+    "href": "/",
+    "imageSrc": "/images/categories/elektroskutery.svg"
+  },
+  {
+    "name": "Электровелосипеды",
+    "slug": "elektrovelosipedy",
+    "href": "/",
+    "imageSrc": "/images/categories/elektrovelosipedy.svg"
+  },
+  {
+    "name": "Электроскейты",
+    "slug": "elektroskeity",
+    "href": "/",
+    "imageSrc": "/images/categories/elektroskeity.svg"
+  },
+  {
+    "name": "Электромобили",
+    "slug": "elektromobili",
+    "href": "/",
+    "imageSrc": "/images/categories/elektromobili.svg"
+  },
+  {
+    "name": "Аксессуары",
+    "slug": "aksessuary",
+    "href": "/",
+    "imageSrc": "/images/categories/aksessuary.svg"
+  },
+  {
+    "name": "Умные игрушки",
+    "slug": "umnye-igruski",
+    "href": "/",
+    "imageSrc": "/images/categories/umnye-igruski.svg"
+  },
+  {
+    "name": "Smart Watch",
+    "slug": "smart-watch",
+    "href": "/",
+    "imageSrc": "/images/categories/smart-watch.svg"
+  }
+]

@@ -6,7 +6,7 @@ import Content from '@/layouts/Content'
 import Footer from '@/layouts/Footer'
 
 export default (props: GlobalProps) => {
-  const { children, title } = props
+  const { children, title, url } = props
 
   return (
     <>
@@ -23,7 +23,7 @@ export default (props: GlobalProps) => {
         />
         <link rel="manifest" href="/site.webmanifest" />
       </Head>
-      <Header />
+      <Header url={url} />
       <Content>{children}</Content>
       <Footer />
     </>

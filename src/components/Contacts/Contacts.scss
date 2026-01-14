@@ -1,0 +1,12 @@
+.contacts {
+  display: flex;
+  column-gap: 20px;
+  row-gap: 10px;
+  font-weight: 500;
+  line-height: 1;
+  flex-wrap: wrap;
+
+  &__text {
+    color: var(--color-gray-10);
+  }
+}
