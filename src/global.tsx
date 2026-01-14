@@ -13,6 +13,15 @@ export default (props: GlobalProps) => {
       <Head htmlAttributes={{ lang: 'ru' }}>
         <title>Smart Tekhnika | {title}</title>
         <script src="/src/main.ts" type="module" />
+
+        <link rel="icon" href="/favicon.ico" sizes="32x32" />
+        <link rel="icon" href="/favicons/favicon.svg" type="image/svg+xml" />
+        <link
+          rel="apple-touch-icon"
+          sizes="180x180"
+          href="/favicons/apple-touch-icon.png"
+        />
+        <link rel="manifest" href="/site.webmanifest" />
       </Head>
       <Header />
       <Content>{children}</Content>
