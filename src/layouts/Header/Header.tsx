@@ -94,7 +94,11 @@ export default (props: HeaderProps) => {
                 Войти
               </Button>
             ) : (
-              <nav className="header__profile">
+              <nav
+                className="header__profile"
+                data-js-dropdown=""
+                data-js-dropdown-close-on-click-outside=""
+              >
                 <Button
                   className="header__profile-button"
                   aria-haspopup="true"
@@ -102,6 +106,7 @@ export default (props: HeaderProps) => {
                   aria-controls="profile-menu-list"
                   title="Открыть меню профиля"
                   aria-label="Открыть меню профиля"
+                  data-js-dropdown-trigger=""
                 >
                   <Icon name="profile" hasFill />
                 </Button>
@@ -110,6 +115,7 @@ export default (props: HeaderProps) => {
                   id="catalog-menu-list"
                   className="header__profile-menu"
                   aria-label="Меню профиля"
+                  data-js-dropdown-menu=""
                 >
                   {(profileMenu satisfies IProfileMenuItem[]).map(
                     ({ title, href }) => (
@@ -135,12 +141,13 @@ export default (props: HeaderProps) => {
 
       <div className="header__bottom">
         <div className="header__bottom-inner container">
-          <nav className="header__catalog">
+          <nav className="header__catalog" data-js-dropdown="">
             <Button
               className={clsx('header__catalog-button', isHome && 'is-active')}
               aria-haspopup="true"
               aria-expanded={isHome ? 'true' : 'false'}
               aria-controls="catalog-menu-list"
+              data-js-dropdown-trigger=""
             >
               <Icon name="catalog" hasFill />
               <span>Каталог товаров</span>
@@ -150,6 +157,7 @@ export default (props: HeaderProps) => {
               id="catalog-menu-list"
               className={clsx('header__catalog-menu', isHome && 'is-active')}
               aria-label="Список категорий товаров"
+              data-js-dropdown-menu=""
             >
               {(categoryMenu satisfies ICategoryMenuItem[]).map(
                 ({ name, href, imageSrc }) => (
