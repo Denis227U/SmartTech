@@ -5,6 +5,10 @@ import Header from '@/layouts/Header'
 import Content from '@/layouts/Content'
 import Footer from '@/layouts/Footer'
 
+import '/node_modules/swiper/swiper.scss'
+import '/node_modules/swiper/modules/pagination/pagination.scss'
+import '/node_modules/swiper/modules/effect-fade/effect-fade.scss'
+
 export default (props: GlobalProps) => {
   const { children, title, url } = props
 

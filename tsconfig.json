@@ -2,7 +2,9 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["src/*"],
+      "swiper": ["./node_modules/swiper/swiper.d.ts"],
+      "swiper/types": ["./node_modules/swiper/types/index.d.ts"]
     },
     "target": "ES2022",
     "module": "ESNext",
