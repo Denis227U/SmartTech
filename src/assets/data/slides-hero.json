@@ -1,0 +1,22 @@
+[
+  {
+    "imageSrc": "/src/assets/images/hero/slide_1.jpg",
+    "href": "/"
+  },
+  {
+    "imageSrc": "/src/assets/images/hero/slide_2.jpg",
+    "href": "/"
+  },
+  {
+    "imageSrc": "/src/assets/images/hero/slide_3.jpg",
+    "href": "/"
+  },
+  {
+    "imageSrc": "/src/assets/images/hero/slide_4.jpg",
+    "href": "/"
+  },
+  {
+    "imageSrc": "/src/assets/images/hero/slide_5.jpg",
+    "href": "/"
+  }
+]

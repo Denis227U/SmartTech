@@ -1,3 +1,67 @@
 .hero {
-  padding-block: 50px;
+  margin-top: 20px;
+  padding-bottom: fluid(40, 25);
+
+  &__inner {
+    display: grid;
+    grid-template-columns: var(--width-catalog) 1fr;
+    grid-template-rows: auto;
+    column-gap: 20px;
+
+    @include tablet {
+      grid-template-columns: initial;
+    }
+  }
+
+  &__slider {
+    position: relative;
+    grid-column: 2/-1;
+    width: 100%;
+    border-radius: var(--border-radius-m);
+    overflow: hidden;
+
+    &-item {
+      display: flex;
+    }
+
+    &-link {
+      border-radius: var(--border-radius-m);
+      overflow: hidden;
+    }
+
+    &-image {
+      max-height: 524px;
+      object-fit: cover;
+      aspect-ratio: 970 / 524;
+    }
+
+    &-pagination.swiper-pagination-bullets {
+      position: absolute;
+      padding-top: 4px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+      grid-template-rows: auto;
+      align-items: center;
+      column-gap: 6px;
+      height: 16px;
+      bottom: 0;
+      z-index: 1;
+      padding: 0 10px;
+
+      .hero__slider-pagination-item {
+        display: inline-block;
+        width: 100%;
+        height: 3px;
+        background-color: var(--color-gray-30);
+        opacity: 0.5;
+        border: none;
+        border-radius: 2px;
+
+        &.is-active {
+          background-color: var(--color-blue-70);
+          opacity: 1;
+        }
+      }
+    }
+  }
 }
