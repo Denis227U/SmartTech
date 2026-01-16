@@ -1,0 +1,32 @@
+.news-card {
+  padding: 30px 50px;
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+  height: 100%;
+
+  @include mobile-s {
+    padding: 20px;
+  }
+
+  &__header {
+    flex-grow: 1;
+  }
+
+  &__text {
+    flex-grow: 1;
+    line-height: 1.2;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__date {
+    font-weight: 500;
+    line-height: 120%;
+    color: var(--color-gray-10);
+  }
+}
