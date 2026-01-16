@@ -1,0 +1,154 @@
+.product-card {
+  --cardShadow: 0 15px 20px 0 rgba(42, 82, 117, 0.1);
+
+  position: relative;
+  padding: 20px;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 1fr repeat(3, auto);
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'header header'
+    'review review'
+    'prices actions'
+    'footer footer';
+  align-items: center;
+  row-gap: 20px;
+  column-gap: 10px;
+  border: var(--border);
+  transition: box-shadow var(--transition-duration) ease-in;
+
+  @include hover {
+    box-shadow: var(--cardShadow);
+  }
+
+  @include mobile {
+    max-width: 400px;
+    margin-inline: auto;
+  }
+
+  &__image {
+    height: 220px;
+    object-fit: contain;
+    margin-inline: auto;
+  }
+
+  &__label-list {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    gap: 10px;
+  }
+
+  &__label-item {
+    padding: 5px 16px;
+    color: var(--color-white);
+    font-weight: 500;
+  }
+
+  &__header {
+    grid-area: header;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__subtitle {
+    font-weight: 500;
+    color: var(--color-gray-10);
+  }
+
+  &__title {
+    font-size: 20px;
+  }
+
+  &__review {
+    grid-area: review;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__prices {
+    grid-area: prices;
+    align-self: end;
+    display: flex;
+    flex-direction: column;
+
+    //  &:has(> *:only-child) {
+    //   margin-top: 5px;
+    // }
+  }
+
+  &__price-old::after,
+  &__price-current::after,
+  &__discount-amount::after {
+    content: var(--priceCurrency);
+  }
+
+  &__price-old {
+    font-weight: 700;
+    color: var(--color-gray-10);
+    text-decoration: line-through;
+  }
+
+  &__price-current {
+    font-weight: 700;
+    font-size: 24px;
+  }
+
+  &__discount {
+    background-color: var(--color-orange-10);
+    border-radius: 14px;
+    padding: 3px 8px 3px 5px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+
+    &:not(:only-child) {
+      margin-top: 5px;
+    }
+  }
+
+  &__discount-percent {
+    background-color: var(--color-white);
+    font-size: 14px;
+    border-radius: 23px;
+    padding-inline: 4px;
+  }
+
+  &__discount-amount {
+    color: var(--color-white);
+    font-weight: 700;
+    font-size: 14px;
+
+    &::before {
+      content: '—';
+      padding-right: 5px;
+    }
+  }
+
+  &__actions {
+    grid-area: actions;
+    align-self: end;
+    justify-self: end;
+    display: flex;
+    column-gap: 10px;
+  }
+
+  &__footer {
+    grid-area: footer;
+    display: flex;
+    align-items: center;
+    column-gap: 10px;
+  }
+
+  &__button-wide {
+    flex-grow: 1;
+  }
+}

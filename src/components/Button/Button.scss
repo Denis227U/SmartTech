@@ -30,7 +30,7 @@
 
     @include hover {
       color: var(--color-white);
-      background-color: var(--color-blue-40);
+      background-color: var(--color-hover);
     }
 
     &:disabled {
@@ -46,6 +46,43 @@
     @include hover {
       color: var(--color-white);
       background-color: var(--color-blue-20);
+    }
+  }
+
+  &--outline {
+    color: var(--color-blue-50);
+    border: var(--border-width-s) solid var(--color-blue-50);
+
+    @include hover {
+      color: var(--color-blue-40);
+      border: var(--border-width-s) solid var(--color-blue-40);
+    }
+  }
+
+  &--gray {
+    color: var(--color-gray-30);
+    border: var(--border-width-s) solid var(--color-gray-30);
+
+    @include hover {
+      color: var(--color-gray-10);
+      border: var(--border-width-s) solid var(--color-gray-10);
+    }
+  }
+
+  &--added-to-cart {
+    color: var(--color-blue-40);
+    background-color: var(--color-blue-70);
+
+    @include hover {
+      color: var(--color-blue-20);
+      background-color: var(--color-gray-40);
+    }
+  }
+
+  &.is-active:has(.icon--compare) {
+    svg * {
+      fill: var(--color-blue-40);
+      stroke: var(--color-blue-40);
     }
   }
 

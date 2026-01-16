@@ -1,0 +1,23 @@
+.badge {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  column-gap: 8px;
+
+  &__text {
+    font-weight: 500;
+
+    &::before {
+      content: '(';
+    }
+
+    &::after {
+      content: ')';
+    }
+  }
+
+  .icon {
+    position: relative;
+    top: 1px;
+  }
+}

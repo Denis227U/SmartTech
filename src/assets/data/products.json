@@ -1,0 +1,308 @@
+[
+  {
+    "id": "1",
+    "title": "Гироскутер Smart Balance Well 6.5 Хип-Хоп (АКВАЗАЩИТА)",
+    "imageSrc": "/src/assets//images/card-ph.png",
+    "category": {
+      "label": "Сигвеи"
+    },
+    "rating": 5,
+    "commentsCount": 17,
+    "price": {
+      "current": 4990,
+      "old": 5400,
+      "discountPercent": 20,
+      "discountAmount": 1000,
+      "currency": "₽"
+    },
+    "isFavorite": false,
+    "isCompare": false,
+    "isInCart": false,
+    "labels": [
+      {
+        "name": "Новинка",
+        "color": "green"
+      },
+      {
+        "name": "Хит продаж",
+        "color": "red"
+      }
+    ]
+  },
+  {
+    "id": "2",
+    "title": "Гироскутер Smart Balance Premium 10.5 Зелёный граффити",
+    "imageSrc": "/src/assets//images/card-ph.png",
+    "category": {
+      "label": "Сигвеи"
+    },
+    "rating": 4,
+    "commentsCount": 17,
+    "price": {
+      "current": 4990,
+      "old": 5400,
+      "discountPercent": 20,
+      "discountAmount": 1000,
+      "currency": "₽"
+    },
+    "isFavorite": true,
+    "isCompare": true,
+    "isInCart": true,
+    "labels": [
+      {
+        "name": "Хит продаж",
+        "color": "red"
+      }
+    ]
+  },
+  {
+    "id": "3",
+    "title": "Гироскутер Smart Balance",
+    "imageSrc": "/src/assets//images/card-ph.png",
+    "category": {
+      "label": "Сигвеи"
+    },
+    "rating": 5,
+    "commentsCount": 17,
+    "price": {
+      "current": 13690,
+      "discountPercent": 20,
+      "discountAmount": 1000,
+      "currency": "₽"
+    },
+    "isFavorite": false,
+    "isCompare": false,
+    "isInCart": false,
+    "labels": []
+  },
+  {
+    "id": "4",
+    "title": "Гироскутер Smart Balance Well 6.5 Хип-Хоп (АКВАЗАЩИТА)",
+    "imageSrc": "/src/assets//images/card-ph.png",
+    "category": {
+      "label": "Сигвеи"
+    },
+    "rating": 5,
+    "commentsCount": 17,
+    "price": {
+      "current": 4990,
+      "old": 5400,
+      "discountPercent": 20,
+      "discountAmount": 1000,
+      "currency": "₽"
+    },
+    "isFavorite": false,
+    "isCompare": false,
+    "isInCart": false,
+    "labels": [
+      {
+        "name": "Новинка",
+        "color": "green"
+      }
+    ]
+  },
+  {
+    "id": "5",
+    "title": "Гироскутер Smart Balance Well 6.5 Хип-Хоп (АКВАЗАЩИТА)",
+    "imageSrc": "/src/assets//images/card-ph.png",
+    "category": {
+      "label": "Сигвеи"
+    },
+    "rating": 5,
+    "commentsCount": 17,
+    "price": {
+      "current": 4990,
+      "old": 5400,
+      "discountPercent": 20,
+      "discountAmount": 1000,
+      "currency": "₽"
+    },
+    "isFavorite": false,
+    "isCompare": false,
+    "isInCart": false,
+    "labels": [
+      {
+        "name": "Новинка",
+        "color": "green"
+      },
+      {
+        "name": "Хит продаж",
+        "color": "red"
+      }
+    ]
+  },
+  {
+    "id": "6",
+    "title": "Гироскутер Smart Balance Premium 10.5 Зелёный граффити",
+    "imageSrc": "/src/assets//images/card-ph.png",
+    "category": {
+      "label": "Сигвеи"
+    },
+    "rating": 4,
+    "commentsCount": 17,
+    "price": {
+      "current": 4990,
+      "old": 5400,
+      "discountPercent": 20,
+      "discountAmount": 1000,
+      "currency": "₽"
+    },
+    "isFavorite": true,
+    "isCompare": true,
+    "isInCart": true,
+    "labels": [
+      {
+        "name": "Хит продаж",
+        "color": "red"
+      }
+    ]
+  },
+  {
+    "id": "7",
+    "title": "Гироскутер Smart Balance",
+    "imageSrc": "/src/assets//images/card-ph.png",
+    "category": {
+      "label": "Сигвеи"
+    },
+    "rating": 5,
+    "commentsCount": 17,
+    "price": {
+      "current": 13690,
+      "discountPercent": 20,
+      "discountAmount": 1000,
+      "currency": "₽"
+    },
+    "isFavorite": false,
+    "isCompare": false,
+    "isInCart": false,
+    "labels": []
+  },
+  {
+    "id": "8",
+    "title": "Гироскутер Smart Balance Well 6.5 Хип-Хоп (АКВАЗАЩИТА)",
+    "imageSrc": "/src/assets//images/card-ph.png",
+    "category": {
+      "label": "Сигвеи"
+    },
+    "rating": 5,
+    "commentsCount": 17,
+    "price": {
+      "current": 4990,
+      "old": 5400,
+      "discountPercent": 20,
+      "discountAmount": 1000,
+      "currency": "₽"
+    },
+    "isFavorite": false,
+    "isCompare": false,
+    "isInCart": false,
+    "labels": [
+      {
+        "name": "Новинка",
+        "color": "green"
+      }
+    ]
+  },
+  {
+    "id": "9",
+    "title": "Гироскутер Smart Balance Well 6.5 Хип-Хоп (АКВАЗАЩИТА)",
+    "imageSrc": "/src/assets//images/card-ph.png",
+    "category": {
+      "label": "Сигвеи"
+    },
+    "rating": 5,
+    "commentsCount": 17,
+    "price": {
+      "current": 4990,
+      "old": 5400,
+      "discountPercent": 20,
+      "discountAmount": 1000,
+      "currency": "₽"
+    },
+    "isFavorite": false,
+    "isCompare": false,
+    "isInCart": false,
+    "labels": [
+      {
+        "name": "Новинка",
+        "color": "green"
+      },
+      {
+        "name": "Хит продаж",
+        "color": "red"
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "title": "Гироскутер Smart Balance Premium 10.5 Зелёный граффити",
+    "imageSrc": "/src/assets//images/card-ph.png",
+    "category": {
+      "label": "Сигвеи"
+    },
+    "rating": 4,
+    "commentsCount": 17,
+    "price": {
+      "current": 4990,
+      "old": 5400,
+      "discountPercent": 20,
+      "discountAmount": 1000,
+      "currency": "₽"
+    },
+    "isFavorite": true,
+    "isCompare": true,
+    "isInCart": true,
+    "labels": [
+      {
+        "name": "Хит продаж",
+        "color": "red"
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "title": "Гироскутер Smart Balance",
+    "imageSrc": "/src/assets//images/card-ph.png",
+    "category": {
+      "label": "Сигвеи"
+    },
+    "rating": 5,
+    "commentsCount": 17,
+    "price": {
+      "current": 13690,
+      "discountPercent": 20,
+      "discountAmount": 1000,
+      "currency": "₽"
+    },
+    "isFavorite": false,
+    "isCompare": false,
+    "isInCart": false,
+    "labels": []
+  },
+  {
+    "id": "12",
+    "title": "Гироскутер Smart Balance Well 6.5 Хип-Хоп (АКВАЗАЩИТА)",
+    "imageSrc": "/src/assets//images/card-ph.png",
+    "category": {
+      "label": "Сигвеи"
+    },
+    "rating": 5,
+    "commentsCount": 17,
+    "price": {
+      "current": 4990,
+      "old": 5400,
+      "discountPercent": 20,
+      "discountAmount": 1000,
+      "currency": "₽"
+    },
+    "isFavorite": false,
+    "isCompare": false,
+    "isInCart": false,
+    "labels": [
+      {
+        "name": "Новинка",
+        "color": "green"
+      }
+    ]
+  }
+]

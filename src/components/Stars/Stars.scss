@@ -1,0 +1,20 @@
+.stars {
+  --starsCount: 0;
+
+  display: inline-block;
+  vertical-align: middle;
+  background: url('@/assets/icons/stars.svg') center/auto 100% no-repeat;
+  font-size: 0;
+  line-height: 1;
+  background-position: -100px 0;
+  width: 100px;
+  height: 16px;
+
+  @for $i from 1 through 5 {
+    &--#{$i} {
+      --starsCount: #{$i};
+
+      background-position-x: calc(-2.6% + (105% - 21% * var(--starsCount)));
+    }
+  }
+}
