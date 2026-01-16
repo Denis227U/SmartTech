@@ -1,0 +1,18 @@
+[
+  {
+    "text": "Скидки до 30%\nна сигвеи",
+    "imageSrc": "/src/assets/images/banners/banner_1.png"
+  },
+  {
+    "text": "Неделя\nсмарт часов",
+    "imageSrc": "/src/assets/images/banners/banner_2.png"
+  },
+  {
+    "text": "Распродажа\nдо — 50%",
+    "imageSrc": "/src/assets/images/banners/banner_3.png"
+  },
+  {
+    "text": "Smart Balance Premium\nпо специальной цене",
+    "imageSrc": "/src/assets/images/banners/banner_4.png"
+  }
+]

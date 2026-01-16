@@ -32,3 +32,9 @@
     display: none !important;
   }
 }
+
+.tile {
+  background-color: var(--color-blue-70);
+  border: none;
+  border-radius: var(--border-radius-m);
+}

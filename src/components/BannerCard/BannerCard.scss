@@ -1,0 +1,48 @@
+.banner-card {
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 50px 30px;
+  padding-block: 10px;
+
+  &:has(> *:only-child) {
+    justify-content: center;
+  }
+
+  @include mobile-s {
+    height: 160px;
+    padding-inline: 30px 10px;
+  }
+
+  &__text {
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 120%;
+
+    @include mobile {
+      font-size: 20px;
+    }
+
+    @include mobile-s {
+      font-size: 18px;
+    }
+
+    p {
+      white-space: pre-wrap;
+    }
+  }
+
+  &__image {
+    max-height: 160px;
+    object-fit: contain;
+
+    @include mobile-s {
+      max-height: 140px;
+      max-width: 45%;
+    }
+  }
+}
