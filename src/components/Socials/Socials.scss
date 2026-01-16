@@ -1,0 +1,15 @@
+.soc1als {
+  &__list {
+    display: flex;
+    align-items: center;
+  }
+
+  &__link {
+    color: var(--color-blue-50);
+
+    .icon {
+      max-width: 21px;
+      max-height: 17px;
+    }
+  }
+}

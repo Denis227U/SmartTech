@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Twitter",
+    "iconName": "twitter",
+    "href": "/"
+  },
+  {
+    "title": "Facebook",
+    "iconName": "facebook",
+    "href": "/"
+  },
+  {
+    "title": "ВКонтакте",
+    "iconName": "vk",
+    "href": "/"
+  },
+  {
+    "title": "Instagram",
+    "iconName": "instagram",
+    "href": "/"
+  }
+]

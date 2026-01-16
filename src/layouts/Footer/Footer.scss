@@ -1,4 +1,70 @@
 .footer {
   padding-block: 20px;
-  background-color: var(--color-gray);
+  background-color: var(--color-blue-70);
+
+  &__top {
+    padding-block: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    column-gap: fluid(60, 30);
+    row-gap: 60px;
+
+    @include mobile-s {
+      padding-block: 30px;
+    }
+  }
+
+  &__colunm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__contacts {
+    flex-direction: column;
+
+    a {
+      font-size: 20px;
+    }
+  }
+
+  &__address-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__title {
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--color-gray-10);
+    margin-bottom: 20px;
+  }
+
+  &__nav {
+    &-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+
+  &__bottom {
+    padding-block: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-top: var(--border-width-s) solid var(--color-gray-30);
+
+    @include mobile-s {
+      flex-direction: column-reverse;
+      align-items: start;
+    }
+  }
+
+  &__copyright {
+    color: var(--color-gray-10);
+  }
 }
