@@ -1,9 +1,13 @@
-import type { PropsWithChildren, HTMLAttributes, ReactNode } from 'react'
+import type { PropsWithChildren, HTMLAttributes, ElementType } from 'react'
 
 export type TSectionProps = PropsWithChildren<
   {
-    title: ReactNode
+    title: string
     titleId: string
-    description?: ReactNode
+    className?: string
+    TitleTag?: ElementType
+    TitleClass?: string
+    link?: string
+    href?: string
   } & HTMLAttributes<HTMLElement>
 >

@@ -1,0 +1,30 @@
+.grid {
+  --gridColumns: 1;
+
+  display: grid;
+  grid-template-columns: repeat(var(--gridColumns), 1fr);
+  gap: var(--gridGap);
+
+  @for $i from 1 through 12 {
+    &--#{$i} {
+      --gridColumns: #{$i};
+    }
+  }
+
+  &--2 {
+    @include tablet {
+      --gridColumns: 1;
+    }
+  }
+
+  &--3,
+  &--4 {
+    @include tablet {
+      --gridColumns: 2;
+    }
+
+    @include mobile {
+      --gridColumns: 1;
+    }
+  }
+}

@@ -1,2 +1,21 @@
 .section {
+  --section-padding-y: #{fluid(40, 25)};
+
+  display: grid;
+  row-gap: fluid(40, 20);
+  padding-block: var(--section-padding-y);
+
+  &:last-of-type {
+    padding-bottom: calc(var(--section-padding-y) * 2);
+  }
+
+  &__header {
+    display: flex;
+    align-items: end;
+    column-gap: 30px;
+
+    @include mobile-s {
+      justify-content: space-between;
+    }
+  }
 }

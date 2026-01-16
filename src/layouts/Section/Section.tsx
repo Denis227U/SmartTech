@@ -1,9 +1,19 @@
+import clsx from 'clsx'
+import Link from '@/components/Link'
 import './Section.scss'
 import type { TSectionProps } from './types'
-import clsx from 'clsx'
 
 export default (props: TSectionProps) => {
-  const { className, title, titleId, description, children } = props
+  const {
+    className,
+    title,
+    titleId,
+    TitleTag = 'h2',
+    TitleClass = 'h3',
+    link,
+    href,
+    children,
+  } = props
 
   return (
     <section
@@ -11,14 +21,10 @@ export default (props: TSectionProps) => {
       aria-labelledby={titleId}
     >
       <header className="section__header">
-        <h2 className="section__title h3" id={titleId}>
+        <TitleTag className={clsx('section__title', TitleClass)} id={titleId}>
           {title}
-        </h2>
-        {description && (
-          <div className="section__description">
-            <p>{description}</p>
-          </div>
-        )}
+        </TitleTag>
+        {link && href && <Link href={href}>{link}</Link>}
       </header>
       <div className="section__body">{children}</div>
     </section>
