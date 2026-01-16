@@ -1,4 +1,4 @@
 export interface LogoProps {
-  className: string
-  loading: 'lazy' | 'eager'
+  className?: string
+  loading?: 'lazy' | 'eager'
 }
