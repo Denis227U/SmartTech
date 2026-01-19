@@ -9,6 +9,8 @@ import '/node_modules/swiper/swiper.scss'
 import '/node_modules/swiper/modules/pagination/pagination.scss'
 import '/node_modules/swiper/modules/effect-fade/effect-fade.scss'
 
+import 'nouislider/dist/nouislider.css'
+
 export default (props: GlobalProps) => {
   const { children, title, url } = props
 
