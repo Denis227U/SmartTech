@@ -31,7 +31,11 @@ export default (props: HeaderProps) => {
         <Contacts className="header__contacts" />
 
         <div className="header__actions">
-          <Button className="header__search-button" aria-haspopup="dialog">
+          <Button
+            className="header__search-button"
+            aria-haspopup="dialog"
+            data-js-modal-btn-open="modal-search"
+          >
             <Icon name="search" />
             <span>Поиск</span>
           </Button>
@@ -90,6 +94,7 @@ export default (props: HeaderProps) => {
                 title="Войти в свой аккаунт"
                 aria-label="Войти в свой аккаунт"
                 aria-haspopup="dialog"
+                data-js-modal-btn-open="modal-signin"
               >
                 Войти
               </Button>
