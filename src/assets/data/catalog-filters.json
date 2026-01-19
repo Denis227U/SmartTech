@@ -1,0 +1,90 @@
+[
+  {
+    "title": "Цена, ₽",
+    "name": "price",
+    "range": {
+      "from": 3600,
+      "to": 17000,
+      "min": 3600,
+      "max": 40000
+    }
+  },
+  {
+    "title": "Подсветка",
+    "name": "backlight",
+    "options": [
+      {
+        "label": "Есть",
+        "checked": true,
+        "count": 78
+      },
+      {
+        "label": "Нет",
+        "checked": false,
+        "count": 64
+      }
+    ]
+  },
+  {
+    "title": "Мощность двигателя (Ватт)",
+    "name": "engine-power",
+    "options": [
+      {
+        "label": "2100",
+        "checked": true,
+        "count": 2
+      },
+      {
+        "label": "500",
+        "checked": false,
+        "count": 10
+      },
+      {
+        "label": "350",
+        "checked": false,
+        "count": 4
+      },
+      {
+        "label": "300",
+        "checked": false,
+        "count": 3
+      },
+      {
+        "label": "250",
+        "checked": false,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "title": "Максимальная скорость (км/ч)",
+    "name": "maximum-speed",
+    "options": [
+      {
+        "label": "45",
+        "checked": false,
+        "count": 2
+      },
+      {
+        "label": "32",
+        "checked": false,
+        "count": 10
+      },
+      {
+        "label": "30",
+        "checked": false,
+        "count": 4
+      },
+      {
+        "label": "28",
+        "checked": false,
+        "count": 1
+      },
+      {
+        "label": "25",
+        "checked": false,
+        "count": 5
+      }
+    ]
+  }
+]

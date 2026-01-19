@@ -169,4 +169,43 @@
       }
     }
   }
+
+  &--filters {
+    --filters-width: 310px;
+
+    width: var(--filters-width);
+    height: 100vh;
+    border-radius: 0 var(--border-radius-m) var(--border-radius-m) 0;
+    max-height: initial;
+    top: 0;
+    margin: 0;
+    left: calc(-1 * var(--filters-width));
+    opacity: 1;
+    transform: translate(0, 0);
+    transition: transform var(--transition-duration) ease-in;
+
+    @include tablet-above {
+      display: contents;
+    }
+
+    &.is-active {
+      transform: translate(100%, 0);
+      transition-timing-function: ease-out;
+    }
+
+    .modal__header {
+      @include tablet-above {
+        display: none;
+      }
+    }
+
+    .modal__body {
+      height: calc(100% - 68px);
+      padding-inline: 20px;
+
+      @include tablet-above {
+        display: contents;
+      }
+    }
+  }
 }

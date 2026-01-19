@@ -1,0 +1,194 @@
+.catalog {
+  display: grid;
+  grid-template-columns: fluid-to-laptop(310, 220) 1fr;
+  column-gap: 16px;
+
+  @include tablet {
+    grid-template-columns: initial;
+    grid-column: 1/1;
+  }
+
+  &__filters {
+    grid-column: 1/2;
+  }
+
+  // &__filters-overlay {
+  //   @include tablet {
+  //     width: 310px;
+  //     height: 100%;
+  //     top: 0;
+  //     bottom: 0;
+  //     position: fixed;
+  //     overflow-y: auto;
+  //     left: -310px;
+  //     background-color: var(--color-white);
+  //     z-index: var(--catalog-filters-overlay);
+  //     transition: left var(--transition-duration) ease-in;
+  //   }
+
+  //   &.is-active {
+  //     left: 0;
+  //   }
+
+  //   &-bg {
+  //     transition: opacity var(--transition-duration) ease-in;
+  //     opacity: 0;
+  //     display: none;
+
+  //     @include tablet {
+  //       display: block;
+  //     }
+
+  //     &.is-active {
+  //       position: fixed;
+  //       inset: 0;
+  //       z-index: calc(var(--catalog-filters-overlay) - 1);
+  //       background-color: var(--color-blue-40);
+  //       opacity: 0.6;
+  //     }
+  //   }
+  // }
+
+  // &__filters {
+  //   @include tablet {
+  //     padding: 20px;
+  //   }
+
+  //   &-header {
+  //     display: none;
+
+  //     @include tablet {
+  //       padding: 10px 20px;
+  //       display: flex;
+  //       align-items: center;
+  //       justify-content: space-between;
+  //       gap: 10px;
+  //       background-color: var(--color-blue-70);
+  //     }
+  //   }
+
+  //   &-title {
+  //     font-size: 20px;
+  //     display: flex;
+  //     align-items: center;
+  //     gap: 10px;
+  //   }
+
+  //   &-close-button {
+  //     font-family: var(--font-family-times-symbol);
+  //     font-size: 36px;
+  //     color: var(--color-red);
+
+  //     @include hover {
+  //       color: var(--color-orange-10);
+  //     }
+
+  //     * {
+  //       pointer-events: none;
+  //     }
+  //   }
+
+  //   &-button {
+  //     padding-inline: 32px;
+
+  //     @include tablet-above {
+  //       display: none;
+  //     }
+  //   }
+  // }
+
+  &__filters-button {
+    padding-inline: 32px;
+
+    @include tablet-above {
+      display: none;
+    }
+  }
+
+  &__content {
+    grid-column: 2/3;
+
+    @include tablet {
+      grid-column: 1/2;
+    }
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+
+    @include mobile-s {
+      flex-direction: column;
+
+      & > * {
+        width: 100%;
+      }
+    }
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 14px;
+    row-gap: 10px;
+    line-height: 1;
+
+    @include tablet {
+      display: none;
+    }
+
+    &-item {
+      background-color: var(--color-blue-70);
+      border-radius: 20px;
+      padding: 5px 12px 4px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    &-item-close {
+      @include reset-button;
+
+      font-family: var(--font-family-times-symbol);
+      color: var(--color-red);
+      font-size: 18px;
+
+      @include hover {
+        color: var(--color-orange-10);
+      }
+
+      span {
+        position: relative;
+        bottom: 2px;
+        pointer-events: none;
+      }
+    }
+
+    &-clear {
+      @include reset-button;
+
+      color: var(--color-red);
+      font-size: 14px;
+      text-decoration: underline;
+
+      @include hover {
+        color: var(--color-orange-10);
+      }
+    }
+  }
+
+  &__show-more-button {
+    &:not(:last-child) {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__pagination {
+    display: flex;
+    justify-content: center;
+  }
+}
