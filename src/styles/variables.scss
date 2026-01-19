@@ -30,6 +30,7 @@
   --border-radius-xs: 4px;
 
   --font-family-base: 'Exo2';
+  --font-family-times-symbol: Verdana, 'Times New Roman', Tahoma, sans-serif;
   --line-height-base: 1.3;
 
   --container-width: #{fluid-to-laptop(
@@ -41,5 +42,6 @@
   --transition-duration: 0.2s;
 
   --size-button: 48px;
+  --size-field: var(--size-button);
   --width-catalog: #{fluid(310, 124)};
 }

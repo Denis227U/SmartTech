@@ -1,0 +1,172 @@
+.modal {
+  --bg-color-shadow: color-mix(
+    in srgb,
+    var(--color-blue-40) 20%,
+    transparent 80%
+  );
+  --bg-color-start: color-mix(
+    in srgb,
+    var(--color-blue-40) 0%,
+    transparent 100%
+  );
+  --bg-color-end: color-mix(in srgb, var(--color-blue-40) 60%, transparent 40%);
+
+  border: none;
+  padding: 0;
+  width: 100%;
+  max-width: 370px;
+  border-radius: var(--border-radius-m);
+  box-shadow: 0 4px 12px var(--bg-color-shadow);
+  /* Устанавливаем начальное состояние (скрыто) */
+  opacity: 0;
+  transform: translate(0px, -40px) scale(0.9);
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.2s ease-out;
+
+  /* Стилизация фона (оверлея) */
+  &::backdrop {
+    background-color: var(--bg-color-start);
+    transition: background-color 0.2s ease-out;
+  }
+
+  /* Состояние при открытии */
+  &.is-active {
+    opacity: 1;
+    transform: translate(0px, 0%) scale(1);
+
+    &::backdrop {
+      background-color: var(--bg-color-end); /* Фон становится темнее */
+    }
+  }
+
+  &__header {
+    padding-block: 20px;
+    padding-inline: 30px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--color-blue-70);
+  }
+
+  &__title {
+    max-width: 260px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 24px;
+  }
+
+  &__body {
+    padding-block: 20px;
+    padding-inline: 30px;
+  }
+
+  &__close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-family: var(--font-family-times-symbol);
+    color: var(--color-red);
+    font-size: 22px;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+  }
+
+  &__footer {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &--signin,
+  &--signup {
+    .modal__link {
+      font-size: 16px;
+      font-weight: normal;
+      color: var(--color-blue-50);
+
+      &--to-left {
+        margin-right: auto;
+      }
+    }
+  }
+
+  &--signin {
+    .modal__password-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+
+  &--signup {
+    .modal__text {
+      font-size: 14px;
+    }
+  }
+
+  &:not(.modal--search) {
+    .modal__container {
+      display: contents;
+    }
+  }
+
+  &--search {
+    --search-height: 80px;
+
+    margin-top: 0;
+    height: var(--search-height);
+    width: 100%;
+    max-width: initial;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    overflow: visible;
+    opacity: 1;
+    top: calc(-1 * var(--search-height));
+    transform: translate(0, 0);
+    transition: transform var(--transition-duration) ease-in;
+
+    &.is-active {
+      transform: translate(0, 100%);
+      transition-timing-function: ease-out;
+    }
+
+    .modal__container {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      column-gap: 40px;
+    }
+
+    .modal__header {
+      display: contents;
+    }
+
+    .modal__close {
+      position: static;
+    }
+
+    .modal__body {
+      flex-grow: 1;
+      position: relative;
+      overflow-y: initial;
+      padding: 0;
+    }
+
+    button[type='submit'] {
+      position: absolute;
+      right: 0;
+
+      &:not(.is-active) {
+        display: none;
+      }
+    }
+  }
+}
