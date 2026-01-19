@@ -1,0 +1,89 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  row-gap: 8px;
+
+  &__label {
+    font-size: 16px;
+    font-weight: normal;
+    color: var(--color-black);
+    line-height: 1;
+  }
+
+  &__required-star {
+    color: var(--color-red);
+  }
+
+  &__control {
+    width: 100%;
+    height: var(--size-field);
+    padding-inline: 20px;
+    color: var(--color-black);
+    background-color: var(--color-white);
+    border: var(--border-width-s) solid var(--color-gray-40);
+    border-radius: var(--border-radius-xs);
+
+    @include hover {
+      border-color: var(--color-blue-40);
+    }
+
+    &:user-invalid {
+      border-color: var(--color-red);
+    }
+
+    &:disabled {
+      @include disabled;
+    }
+
+    &::placeholder {
+      color: var(--color-gray-30);
+    }
+  }
+
+  textarea.field__control {
+    min-height: 96px;
+    padding-block: 20px;
+    resize: vertical;
+  }
+
+  &--with-prefix,
+  &--with-suffix {
+    color: var(--color-gray-10);
+    position: relative;
+
+    .field__prefix,
+    .field__suffix {
+      @include flex-center;
+
+      position: absolute;
+      z-index: 1;
+    }
+  }
+
+  &--with-prefix {
+    .field__control {
+      padding-left: 46px;
+    }
+
+    .field__prefix {
+      left: 20px;
+      bottom: 13px;
+
+      .icon {
+        --iconSize: 22px;
+      }
+    }
+  }
+
+  &--with-suffix {
+    .field__control {
+      padding-right: 54px;
+    }
+
+    .field__suffix {
+      right: 5px;
+      bottom: 0;
+    }
+  }
+}
