@@ -1,0 +1,81 @@
+.range-slider {
+  &.noUi-target {
+    flex: 1;
+    position: relative;
+    background: var(--color-gray-40);
+    border-radius: 50px;
+
+    &.noUi-horizontal {
+      height: 10px;
+    }
+
+    .noUi-base {
+      width: calc(100% - 20px);
+      margin-inline: auto;
+    }
+
+    .noUi-connects {
+      width: 100%;
+    }
+
+    .noUi-base,
+    .noUi-connects {
+      height: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .noUi-connects {
+      border-radius: 3px;
+      overflow: hidden;
+      z-index: 0;
+
+      .noUi-connect {
+        height: 100%;
+        width: 100%;
+        transform-style: preserve-3d;
+        transform-origin: 0 0;
+        transform-style: flat;
+        background-color: var(--color-blue-50);
+      }
+    }
+
+    .noUi-origin {
+      will-change: transform;
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      right: 0;
+      height: 0;
+      width: 100%;
+
+      .noUi-handle {
+        position: absolute;
+        top: -7px;
+        right: -10px;
+        width: 21px;
+        height: 21px;
+        cursor: pointer;
+        border: none;
+        backface-visibility: hidden;
+        border-radius: 50px;
+        background-color: var(--color-blue-50);
+        box-shadow: initial;
+
+        &::before,
+        &::after {
+          display: none;
+        }
+
+        .noUi-touch-area {
+          height: 100%;
+          width: 100%;
+        }
+      }
+    }
+  }
+
+  &.noUi-draggable {
+    cursor: ew-resize;
+  }
+}
