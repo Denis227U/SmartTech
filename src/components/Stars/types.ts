@@ -1,4 +1,4 @@
 export interface StarsProps {
-  className: string
+  className?: string
   count: number
 }
