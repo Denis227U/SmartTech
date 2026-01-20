@@ -1,0 +1,204 @@
+.product-details {
+  --slider-width: clamp(420px, calc(100vw * (55 / 128) - (20px / 1)), 530px);
+  --slider-height: clamp(365px, calc(100vw * (95 / 256) - (15px / 1)), 460px);
+
+  padding-top: 50px;
+
+  &__inner {
+    margin-bottom: 40px;
+    display: grid;
+    grid-template-columns: var(--slider-width) 1fr;
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      'slider title'
+      'slider info'
+      'slider footer';
+    column-gap: 20px;
+    row-gap: 30px;
+
+    @include tablet {
+      grid-template-columns: 100%;
+      grid-template-rows: repeat(4, auto);
+      grid-template-areas:
+        'title'
+        'slider'
+        'info'
+        'footer';
+    }
+  }
+
+  &__title {
+    grid-area: title;
+  }
+
+  &__info {
+    grid-area: info;
+    padding: 30px;
+    border: var(--border);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: repeat(2, auto);
+    grid-template-areas:
+      'review actions1'
+      'prices actions2';
+    column-gap: 30px;
+    row-gap: 20px;
+
+    @include tablet {
+      padding: 20px;
+    }
+
+    @include bp-down(600px) {
+      grid-template-columns: initial;
+      grid-template-areas:
+        'review'
+        'actions1'
+        'prices'
+        'actions2';
+    }
+
+    @include mobile-s {
+      padding: 0;
+      border: none;
+    }
+  }
+
+  &__review {
+    grid-area: review;
+    align-self: start;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__prices {
+    grid-area: prices;
+    display: grid;
+    align-items: center;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: repeat(2, auto);
+    column-gap: 10px;
+  }
+
+  &__price-old::after,
+  &__price-current::after,
+  &__discount-amount::after {
+    content: var(--priceCurrency);
+  }
+
+  &__price-old {
+    grid-column: 1/2;
+    grid-row: 1/2;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-gray-10);
+    text-decoration: line-through;
+  }
+
+  &__price-current {
+    grid-column: 1/-1;
+    grid-row: 2/-1;
+    font-size: 32px;
+    font-weight: 700;
+  }
+
+  &__discount {
+    grid-column: 2/-1;
+    grid-row: 1/2;
+    background-color: var(--color-orange-10);
+    border-radius: 14px;
+    max-width: 117px;
+    padding: 3px 8px 3px 5px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+
+    &-percent {
+      background-color: var(--color-white);
+      font-size: 14px;
+      border-radius: 23px;
+      padding-inline: 4px;
+    }
+
+    &-amount {
+      color: var(--color-white);
+      font-weight: 700;
+      font-size: 14px;
+
+      &::before {
+        content: '—';
+        padding-right: 5px;
+      }
+    }
+  }
+
+  &__actions-1,
+  &__actions-2 {
+    display: flex;
+    gap: 10px;
+  }
+
+  &__actions-1 {
+    grid-area: actions1;
+    justify-self: end;
+
+    @include bp-down(600px) {
+      justify-self: start;
+    }
+  }
+
+  &__actions-2 {
+    grid-area: actions2;
+
+    @include mobile-s {
+      flex-direction: column;
+    }
+
+    button {
+      flex: 50% 1 0;
+
+      @include mobile-s {
+        flex: initial;
+      }
+    }
+  }
+
+  &__footer {
+    grid-area: footer;
+  }
+
+  &__delivery-payment-list {
+    display: flex;
+    gap: 20px;
+
+    @include bp-down(600px) {
+      flex-direction: column;
+      gap: 40px;
+    }
+  }
+
+  &__delivery-payment-item {
+    flex: 50% 1 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr;
+    row-gap: 10px;
+    column-gap: 11px;
+
+    .icon {
+      --iconSize: 24px;
+    }
+
+    &-title {
+      grid-column: 2/-1;
+      font-size: 18px;
+    }
+
+    &-text {
+      grid-column: 2/-1;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+  }
+}

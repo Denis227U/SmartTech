@@ -1,4 +1,12 @@
-import Swiper, { Pagination, Autoplay, Keyboard, A11y } from 'swiper'
+import Swiper, {
+  Pagination,
+  Autoplay,
+  Keyboard,
+  A11y,
+  Controller,
+  Navigation,
+  EffectFade,
+} from 'swiper'
 import type { SwiperModule, SwiperOptions } from 'swiper/types'
 
 import getAttrNameFromSelector from '@/utils/getAttrNameFromSelector'
@@ -68,14 +76,20 @@ class Slider {
   }
 }
 
+interface ControlSlider {
+  main: InstanceType<typeof Slider>
+  thumbs: InstanceType<typeof Slider>
+}
+
 class SliderCollection {
+  controlledSliders: Record<string, ControlSlider>
+
   selectors = {
-    thumbs: '[data-js-slider-thumbs]',
     controller: '[data-js-slider-controller]',
-    target: '[data-js-slider-target]',
   }
 
   constructor() {
+    this.controlledSliders = {}
     this.init()
   }
 
@@ -83,13 +97,58 @@ class SliderCollection {
     document.querySelectorAll<HTMLElement>(rootSelector).forEach((element) => {
       const additionalModules = this.getAdditionalModules(element)
 
-      new Slider(element, additionalModules)
+      const sliderControllTuple = element
+        .getAttribute(getAttrNameFromSelector(this.selectors.controller))
+        ?.split('.')
+
+      if (sliderControllTuple) {
+        this.controlledSliders = {
+          [sliderControllTuple[0]]: {
+            ...this.controlledSliders[sliderControllTuple[0]],
+            [sliderControllTuple[1]]: new Slider(element, additionalModules),
+          },
+        }
+      } else {
+        new Slider(element, additionalModules)
+      }
+    })
+
+    this.linkControllers()
+  }
+
+  linkControllers(): void {
+    Object.values(this.controlledSliders).forEach(({ main, thumbs }) => {
+      const mainSlider = main.swiper
+      const thumbsSlider = thumbs.swiper
+
+      if (mainSlider && thumbsSlider) {
+        mainSlider.controller.control = thumbsSlider
+        thumbsSlider.controller.control = mainSlider
+      }
     })
   }
 
-  getAdditionalModules(element: HTMLElement): SwiperModule[] {
+  getAdditionalModules(rootElement: HTMLElement): SwiperModule[] {
     const modules = []
-    const options = element.getAttribute(getAttrNameFromSelector(rootSelector))
+    const options = rootElement.getAttribute(
+      getAttrNameFromSelector(rootSelector)
+    )
+
+    if (
+      rootElement.hasAttribute(
+        getAttrNameFromSelector(this.selectors.controller)
+      )
+    ) {
+      modules.push(Controller)
+    }
+
+    if (options && JSON.parse(options).effect === 'fade') {
+      modules.push(EffectFade)
+    }
+
+    if (options && JSON.parse(options).navigation) {
+      modules.push(Navigation)
+    }
 
     if (options && JSON.parse(options).keyboard) {
       modules.push(Keyboard)
