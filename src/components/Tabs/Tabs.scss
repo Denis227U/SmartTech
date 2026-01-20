@@ -1,0 +1,47 @@
+.tabs {
+  &__list {
+    padding-inline: 20px;
+    display: flex;
+    align-items: center;
+    background-color: var(--color-blue-70);
+    border-radius: var(--border-radius-m);
+
+    @include mobile {
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+  }
+
+  &__button {
+    @include reset-button;
+    @include flex-center;
+
+    padding-inline: 20px;
+    height: 72px;
+    font-weight: 700;
+    font-size: 16px;
+    border-bottom: var(--border-width-m) solid transparent;
+
+    @include hover {
+      color: var(--color-blue-40);
+    }
+
+    &.is-active {
+      border-color: var(--color-blue-40);
+      color: var(--color-blue-40);
+      pointer-events: none;
+    }
+  }
+
+  &__content {
+    padding-block: 40px;
+
+    &:not(.is-active) {
+      display: none;
+    }
+
+    @include tablet {
+      padding-block: 30px;
+    }
+  }
+}

@@ -4,6 +4,7 @@ import Badge from '@/components/Badge'
 import Button from '@/components/Button'
 import Icon from '@/components/Icon'
 import ProductSlider from '@/components/ProductSlider'
+import ProductTabs from '@/components/ProductTabs'
 import './ProductDetails.scss'
 import type { IProduct } from '@/components/ProductCard/types'
 import type { IProductShippingAndBillingItem } from './types'
@@ -121,6 +122,11 @@ export default () => {
           </ul>
         </div>
       </div>
+
+      <ProductTabs
+        className="product-details__tabs container"
+        commentsCount={commentsCount}
+      />
     </section>
   )
 }
