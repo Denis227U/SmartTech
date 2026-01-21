@@ -1,0 +1,32 @@
+.table {
+  width: 100%;
+  max-width: 975px;
+
+  &__title {
+    margin-bottom: 30px;
+    text-align: start;
+  }
+
+  &__row {
+    height: 72px;
+
+    &:not(:last-child) {
+      border-bottom: var(--border-width-s) solid var(--color-gray-30);
+    }
+  }
+
+  &__cell {
+    width: 50%;
+    padding-inline: 20px;
+    font-size: 16px;
+
+    &--header {
+      font-weight: 700;
+      text-align: start;
+
+      @include mobile-s {
+        padding-left: 0;
+      }
+    }
+  }
+}

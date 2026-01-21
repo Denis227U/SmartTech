@@ -1,3 +1,5 @@
+import { IComment } from '../Comment/types'
+
 export interface ProductTabsProps {
   className: string
   commentsCount: number
@@ -9,5 +11,13 @@ export interface IFullProduct {
   fullDescription: {
     title: string
     text: string
+  }
+  specifications: {
+    title: string
+    items: Record<string, string>
+  }
+  comments: {
+    title: string
+    items: IComment[]
   }
 }
