@@ -11,6 +11,8 @@
   );
   --bg-color-end: color-mix(in srgb, var(--color-blue-40) 60%, transparent 40%);
 
+  --offset-modal-right: calc((100vw - 370px - var(--scrollbar-width)) / 2);
+
   border: none;
   padding: 0;
   width: 100%;

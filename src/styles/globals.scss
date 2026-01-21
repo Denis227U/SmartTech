@@ -1,6 +1,56 @@
 html {
+  --offset-right: calc(
+    (
+        100vw - var(--container-width) -
+          (var(--container-padding-x) * 2) - var(--scrollbar-width)
+      ) /
+      2
+  );
+
   &.is-lock {
     overflow: hidden;
+
+    body::-webkit-scrollbar {
+      @include tablet-above {
+        display: none;
+      }
+    }
+
+    main.content {
+      @include tablet-above {
+        margin-right: var(--scrollbar-width);
+      }
+    }
+
+    header .container {
+      @include tablet-above {
+        width: calc(100% - var(--scrollbar-width));
+        margin-right: calc(
+          max(0px, var(--offset-right)) + var(--scrollbar-width)
+        );
+      }
+    }
+
+    .modal {
+      &:not(.modal--search, .modal--filters).is-active {
+        @include tablet-above {
+          margin-right: calc(
+            var(--offset-modal-right) + var(--scrollbar-width)
+          );
+        }
+      }
+
+      &--search.is-active {
+        .container {
+          @include tablet-above {
+            width: calc(100% - var(--scrollbar-width));
+            margin-right: calc(
+              max(0px, var(--offset-right)) + var(--scrollbar-width)
+            );
+          }
+        }
+      }
+    }
   }
 }
 

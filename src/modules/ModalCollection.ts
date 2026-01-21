@@ -58,9 +58,11 @@ class Modal {
     }, 10)
   }
 
-  onModalClose(): void {
+  onModalClose(isToggle?: boolean): void {
     this.rootElement.classList.remove(this.stateClasses.isActive)
-    document.documentElement.classList.remove(this.stateClasses.isLock)
+    if (!isToggle) {
+      document.documentElement.classList.remove(this.stateClasses.isLock)
+    }
 
     this.rootElement.addEventListener(
       'transitionend',
@@ -89,10 +91,6 @@ class Modal {
   }
 
   onRestoreTriggerFocus = () => {
-    // Гарантируем, что классы сняты, если закрыли по ESC
-    this.rootElement.classList.remove(this.stateClasses.isActive)
-    document.documentElement.classList.remove(this.stateClasses.isLock)
-
     this.setFocusOnElement(this.triggerElement)
   }
 
@@ -166,7 +164,7 @@ class AuthModal extends Modal {
   }
 
   toggleToModal = (): void => {
-    this.onModalClose()
+    this.onModalClose(true)
     if (this.toggledElement) {
       this.onModalOpen(this.toggledElement)
     }
