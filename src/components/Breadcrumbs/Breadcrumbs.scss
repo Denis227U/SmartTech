@@ -1,0 +1,45 @@
+.breadcrumbs {
+  --gap: 15px;
+
+  padding-top: 40px;
+
+  @include tablet {
+    padding-top: 30px;
+  }
+
+  & + .section,
+  & + section {
+    padding-top: 30px;
+  }
+
+  &__list {
+    display: flex;
+    gap: var(--gap);
+
+    @include mobile {
+      flex-wrap: wrap;
+    }
+  }
+
+  &__item {
+    font-size: 16px;
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+    gap: var(--gap);
+
+    &:not(:last-child)::after {
+      position: relative;
+      top: 1px;
+      display: inline-block;
+      width: 8px;
+      height: 12px;
+      content: '';
+      background: url('@/assets/icons/arrow-right.svg') center/contain no-repeat;
+    }
+
+    &[aria-current='page'] {
+      color: var(--color-gray-10);
+    }
+  }
+}
