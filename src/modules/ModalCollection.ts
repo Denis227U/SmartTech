@@ -64,14 +64,17 @@ class Modal {
 
     this.rootElement.addEventListener(
       'transitionend',
-      (event: TransitionEvent) => {
-        const target = event.currentTarget
-
-        if (target instanceof HTMLDialogElement) {
-          target.close()
+      () => {
+        if (
+          this.rootElement instanceof HTMLDialogElement &&
+          this.rootElement.open
+        ) {
+          this.rootElement.close()
         }
       },
-      { once: true }
+      {
+        once: true,
+      }
     )
   }
 
@@ -83,6 +86,14 @@ class Modal {
 
   setFocusOnElement = (element: HTMLElement): void => {
     element?.focus()
+  }
+
+  onRestoreTriggerFocus = () => {
+    // Гарантируем, что классы сняты, если закрыли по ESC
+    this.rootElement.classList.remove(this.stateClasses.isActive)
+    document.documentElement.classList.remove(this.stateClasses.isLock)
+
+    this.setFocusOnElement(this.triggerElement)
   }
 
   bindEvents(): void {
@@ -97,10 +108,14 @@ class Modal {
     }
     this.closeBtnElement?.addEventListener('click', () => this.onModalClose())
 
-    this.rootElement.addEventListener('close', () =>
-      this.setFocusOnElement(this.triggerElement)
-    )
     this.rootElement.addEventListener('click', this.onOverlayClick)
+
+    this.rootElement.addEventListener('close', this.onRestoreTriggerFocus)
+
+    this.rootElement.addEventListener('cancel', (event) => {
+      event.preventDefault()
+      this.onModalClose()
+    })
   }
 }
 
@@ -207,11 +222,17 @@ class AuthModal extends Modal {
 class SearchModal extends Modal {
   searchInputElement: HTMLElement | null = null
   searchButtonElement: HTMLElement | null = null
+  searchRootObserver: MutationObserver | null = null
 
   protected override selectors: SearchModalSelectors = {
     ...defaultSelectors,
     searchInput: '[data-js-modal-search-input]',
     searchButton: '[data-js-modal-search-button]',
+  }
+
+  stateAttributes = {
+    open: 'open',
+    inert: 'inert',
   }
 
   constructor(rootElement: HTMLElement, trigger: HTMLElement) {
@@ -223,6 +244,20 @@ class SearchModal extends Modal {
     this.searchButtonElement = this.rootElement.querySelector(
       this.selectors.searchButton
     )
+
+    this.searchRootObserver = new MutationObserver(() => {
+      const { open, inert } = this.stateAttributes
+      const isOpen = this.rootElement.hasAttribute(open)
+
+      this.rootElement.toggleAttribute(inert, !isOpen)
+    })
+
+    if (this.rootElement instanceof HTMLDialogElement) {
+      this.rootElement.toggleAttribute(
+        this.stateAttributes.inert,
+        !this.rootElement.hasAttribute(this.stateAttributes.open)
+      )
+    }
 
     this.bindSearchEvents()
   }
@@ -247,15 +282,6 @@ class SearchModal extends Modal {
     this.searchButtonElement?.classList.remove(this.stateClasses.isActive)
   }
 
-  onKeydown = (event: KeyboardEvent): void => {
-    const { code } = event
-
-    if (code === 'Escape') {
-      this.onModalClose()
-      event.preventDefault()
-    }
-  }
-
   bindSearchEvents(): void {
     this.triggerElement.addEventListener('click', () => {
       if (this.searchInputElement) {
@@ -265,7 +291,10 @@ class SearchModal extends Modal {
 
     this.searchInputElement?.addEventListener('input', this.onChangeSearchInput)
 
-    this.rootElement.addEventListener('keydown', this.onKeydown)
+    this.searchRootObserver?.observe(this.rootElement, {
+      attributes: true,
+      attributeFilter: ['open'],
+    })
   }
 }
 
