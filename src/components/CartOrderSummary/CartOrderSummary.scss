@@ -1,0 +1,56 @@
+.order-summary {
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+
+  &__inner {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+    background-color: var(--color-blue-70);
+    border-radius: var(--border-radius-m);
+  }
+
+  &__divider {
+    margin-block: 10px;
+    height: var(--border-width-s);
+    background-color: var(--color-gray-30);
+  }
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    line-height: 1;
+
+    &--total {
+      & .order-summary__label {
+        font-size: 24px;
+        font-weight: 500;
+        color: var(--color-black);
+      }
+      & .order-summary__value {
+        font-size: 36px;
+        font-weight: 700;
+      }
+    }
+  }
+
+  &__label {
+    font-size: 20px;
+    color: var(--color-gray-10);
+  }
+
+  &__value {
+    font-size: 20px;
+
+    &--amount::after {
+      content: var(--priceCurrency);
+    }
+  }
+
+  &__checkbox {
+    margin-inline: 30px;
+  }
+}
