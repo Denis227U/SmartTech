@@ -1,4 +1,5 @@
 import getAttrNameFromSelector from '@/utils/getAttrNameFromSelector'
+import BaseComponent from './BaseComponent'
 
 enum CheckoutSteps {
   Step1 = 'step-1',
@@ -11,12 +12,11 @@ interface IState {
   currentStep: CheckoutSteps
 }
 
-class CartCheckoutFlow {
+class CartCheckoutFlow extends BaseComponent<IState> {
   rootElement: HTMLElement | null
   sectionElements: NodeListOf<HTMLElement> | null = null
   nextButtonElements: NodeListOf<HTMLButtonElement> | null = null
   prevButtonElements: NodeListOf<HTMLButtonElement> | null = null
-  state!: IState
 
   selectors = {
     root: '[data-js-cart]',
@@ -48,6 +48,10 @@ class CartCheckoutFlow {
   }
 
   constructor() {
+    super({
+      currentStep: CheckoutSteps.Step1,
+    })
+
     this.rootElement = document.querySelector(this.selectors.root)
     if (!this.rootElement) {
       return
@@ -61,32 +65,8 @@ class CartCheckoutFlow {
     this.prevButtonElements = this.rootElement.querySelectorAll(
       this.selectors.prevButton
     )
-    this.state = this.getProxyState({
-      currentStep: this.stateSteps.step1,
-    })
+
     this.bindEvents()
-  }
-
-  getProxyState<
-    T extends object,
-    K extends keyof T & string = keyof T & string,
-  >(initialState: T): T {
-    return new Proxy(initialState, {
-      get: (target: T, prop: K): T[K] => {
-        return target[prop as K]
-      },
-      set: (target: T, prop: K, newValue: T[K]) => {
-        const oldValue = target[prop]
-
-        target[prop] = newValue
-
-        if (newValue !== oldValue) {
-          this.updateUI()
-        }
-
-        return true
-      },
-    })
   }
 
   updateNextButtonUI(

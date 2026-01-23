@@ -1,24 +1,27 @@
+import BaseComponent from './BaseComponent'
+
 const rootSelector = '[data-js-tabs]'
+const buttonSelector = '[data-js-tabs-button]'
+const isActiveClass = 'is-active'
 
 interface IState {
   activeTabIndex: number
 }
 
-class Tabs {
+class Tabs extends BaseComponent<IState> {
   rootElement: HTMLElement
   buttonElements: NodeListOf<HTMLButtonElement>
   contentElements: NodeListOf<HTMLElement>
-  state: IState
   limitTabsIndex: number
 
   selectors = {
     root: rootSelector,
-    button: '[data-js-tabs-button]',
+    button: buttonSelector,
     content: '[data-js-tabs-content]',
   }
 
   stateClasses = {
-    isActive: 'is-active',
+    isActive: isActiveClass,
   }
 
   stateAttributes = {
@@ -27,42 +30,23 @@ class Tabs {
   }
 
   constructor(rootElement: HTMLElement) {
+    const buttonElements =
+      rootElement.querySelectorAll<HTMLButtonElement>(buttonSelector)
+
+    super({
+      activeTabIndex: [...buttonElements].findIndex((buttonElement) =>
+        buttonElement.classList.contains(isActiveClass)
+      ),
+    })
+
     this.rootElement = rootElement
-    this.buttonElements = this.rootElement.querySelectorAll<HTMLButtonElement>(
-      this.selectors.button
-    )
+    this.buttonElements = buttonElements
     this.contentElements = this.rootElement.querySelectorAll<HTMLElement>(
       this.selectors.content
     )
-    this.state = this.getProxyState<IState>({
-      activeTabIndex: [...this.buttonElements].findIndex((buttonElement) =>
-        buttonElement.classList.contains(this.stateClasses.isActive)
-      ),
-    })
     this.limitTabsIndex = this.buttonElements.length - 1
+
     this.bindEvents()
-  }
-
-  getProxyState<
-    T extends object,
-    K extends keyof T & string = keyof T & string,
-  >(initialState: T): T {
-    return new Proxy(initialState, {
-      get: (target: T, prop: K): T[K] => {
-        return target[prop as K]
-      },
-      set: (target: T, prop: K, newValue: T[K]) => {
-        const oldValue = target[prop]
-
-        target[prop] = newValue
-
-        if (newValue !== oldValue) {
-          this.updateUI()
-        }
-
-        return true
-      },
-    })
   }
 
   updateUI(): void {
