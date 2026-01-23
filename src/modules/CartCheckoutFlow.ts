@@ -28,6 +28,7 @@ class CartCheckoutFlow extends BaseComponent<IState> {
     sectionVisited: '[data-js-cart-section-visited]',
     focusableElements:
       'a[href], button, input, textarea, .select__button, [tabindex]:not([tabindex="-1"])',
+    orderItem: '[data-js-cart-order-item]',
   }
 
   stateClasses = {
@@ -132,6 +133,10 @@ class CartCheckoutFlow extends BaseComponent<IState> {
     }
   }
 
+  minimizeItems(element: HTMLElement, isCollapse: boolean) {
+    element.classList.toggle(this.stateClasses.isCollapse, isCollapse)
+  }
+
   updateUI(): void {
     const { currentStep } = this.state
 
@@ -147,7 +152,22 @@ class CartCheckoutFlow extends BaseComponent<IState> {
           getAttrNameFromSelector(this.selectors.section)
         ) === currentStep
 
-      body?.classList.toggle(this.stateClasses.isActive, isCurrent)
+      if (index === 0) {
+        const orderItems = element.querySelectorAll<HTMLElement>(
+          this.selectors.orderItem
+        )
+
+        body?.classList.add(this.stateClasses.isActive)
+        body?.classList.toggle(this.stateClasses.isCollapse, !isCurrent)
+
+        if (orderItems.length !== 0) {
+          orderItems.forEach((item) => {
+            this.minimizeItems(item, !isCurrent)
+          })
+        }
+      } else {
+        body?.classList.toggle(this.stateClasses.isActive, isCurrent)
+      }
 
       element.classList.toggle(this.stateClasses.isActive, isCurrent)
       header?.classList.toggle(this.stateClasses.isActive, isCurrent)
