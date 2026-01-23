@@ -1,0 +1,36 @@
+.field-count {
+  @include flex-center;
+
+  &__btn {
+    @include reset-button;
+    @include flex-center;
+
+    width: 30px;
+    height: 30px;
+    border: none;
+    background-color: transparent;
+    position: relative;
+    cursor: pointer;
+    border-radius: var(--border-radius-xs);
+    font-size: 26px;
+
+    @include hover {
+      background-color: var(--color-blue-70);
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+      color: inherit;
+      user-select: none;
+    }
+  }
+  &__numeric {
+    @include square(48px);
+
+    text-align: center;
+    border: var(--border-width-s) solid var(--color-gray-30);
+    border-radius: var(--border-radius-xs);
+    margin: 0 4px;
+  }
+}
