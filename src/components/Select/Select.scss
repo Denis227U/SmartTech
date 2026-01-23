@@ -1,0 +1,135 @@
+.select {
+  --select-overlay: 90;
+
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  row-gap: 8px;
+
+  &__label {
+    line-height: 1;
+    font-size: 16px;
+  }
+
+  &__original-control {
+    min-width: 100px;
+
+    @include mobile-above {
+      @include visually-hidden;
+    }
+  }
+
+  &__body {
+    position: relative;
+    width: 100%;
+
+    @include mobile {
+      @include visually-hidden;
+    }
+  }
+
+  &__button,
+  &__option {
+    user-select: none;
+    cursor: pointer;
+
+    * {
+      pointer-events: none;
+    }
+  }
+
+  &__button {
+    padding: 12px 20px;
+    border: var(--border);
+    border-radius: var(--border-radius-xs);
+    min-width: 240px;
+    width: 100%;
+    height: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 10px;
+    transition-duration: var(--transition-duration);
+
+    @include laptop {
+      column-gap: 4px;
+    }
+
+    &.is-expanded {
+      &::after {
+        rotate: -180deg;
+      }
+    }
+
+    &::after {
+      --size: 12px;
+
+      @include square(var(--size));
+
+      content: '';
+      background: url('@/assets/icons/arrow-right.svg') center/contain no-repeat;
+      transform: rotate(90deg);
+      transition-duration: var(--transition-duration);
+    }
+  }
+
+  &__dropdown {
+    position: absolute;
+    z-index: var(--select-overlay);
+    top: calc(100% + 4px);
+    display: grid;
+    row-gap: 4px;
+    min-width: 150px;
+    width: 100%;
+    max-height: 250px;
+    overflow-y: auto;
+    padding: 4px;
+    background-color: var(--color-blue-70);
+    border: var(--border);
+    border-radius: var(--border-radius-xs);
+    transition-duration: var(--transition-duration);
+
+    &.is-on-the-left-side {
+      left: 0;
+      transform-origin: 0 0;
+    }
+
+    &.is-on-the-right-side {
+      right: 0;
+      transform-origin: 100% 0;
+    }
+
+    &:not(.is-expanded) {
+      @include hide;
+
+      scale: 0;
+    }
+  }
+
+  &__option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 10px;
+    padding: 10px 16px;
+    border: var(--border);
+    border-radius: inherit;
+
+    @include hover {
+      color: var(--color-blue-50);
+      background-color: var(--color-white);
+    }
+
+    &.is-selected {
+      color: var(--color-blue-50);
+
+      &::after {
+        content: '✔';
+      }
+    }
+
+    &.is-current {
+      border-color: var(--color-blue-50);
+    }
+  }
+}
