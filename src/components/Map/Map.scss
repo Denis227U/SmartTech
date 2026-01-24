@@ -1,0 +1,26 @@
+.l-map {
+  width: 100%;
+
+  .leaflet-bottom {
+    @include visually-hidden;
+  }
+
+  // &__icon {
+  //   @include hover {
+  //     color: var(--color-blue-70);
+  //     fill: var(--color-blue-70);
+  //     stroke: var(--color-blue-70);
+  //   }
+  // }
+
+  &__popup {
+    &-title {
+      font-size: 14px;
+      color: var(--color-black);
+    }
+    &-subtitle {
+      font-size: 12px;
+      color: var(--color-gray-10);
+    }
+  }
+}

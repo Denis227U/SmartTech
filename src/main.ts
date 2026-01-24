@@ -7,6 +7,7 @@ import TabsCollection from '@/modules/TabsCollection'
 import CartCheckoutFlow from '@/modules/CartCheckoutFlow'
 import CounterCollection from '@/modules/CounterCollection'
 import SelectCollection from '@/modules/SelectCollection'
+import MapCollection from '@/modules/MapCollection'
 
 new DropdownCollection()
 new SliderCollection()
@@ -16,5 +17,6 @@ new TabsCollection()
 new CartCheckoutFlow()
 new CounterCollection()
 new SelectCollection()
+new MapCollection()
 
 defineScrollBarWidthCSSVar()
