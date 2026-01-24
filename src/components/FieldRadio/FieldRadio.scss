@@ -1,0 +1,121 @@
+.field-radio {
+  $base-color: #f4f4f4;
+  $darkened-color: color-mix(in srgb, $base-color 75%, black);
+
+  &__label {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr;
+    line-height: 1;
+    font-size: 16px;
+    color: var(--color-gray-10);
+    cursor: pointer;
+
+    &:has(> *:only-child) {
+      span {
+        grid-row: 1/3;
+        position: relative;
+        top: -1px;
+      }
+    }
+
+    &-title {
+      grid-column: 2/3;
+      grid-row: 1/2;
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: var(--color-black);
+      line-height: 1.2;
+    }
+
+    &-description {
+      grid-column: 2/3;
+      grid-row: 2/3;
+    }
+  }
+
+  input[type='radio'] {
+    position: absolute;
+    opacity: 0;
+
+    & + .field-radio__label {
+      position: relative;
+
+      &:before {
+        grid-column: 1/2;
+        grid-row: 1/3;
+        content: '';
+        background: $base-color;
+        border-radius: 100%;
+        border: 1px solid $darkened-color;
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        position: relative;
+        top: 5px;
+        margin-right: 10px;
+        vertical-align: top;
+
+        text-align: center;
+        transition: all var(--transition-duration) ease;
+      }
+    }
+    &:checked {
+      + .field-radio__label {
+        &:before {
+          background-color: var(--color-blue-50);
+          box-shadow: inset 0 0 0 4px $base-color;
+        }
+      }
+    }
+    &:focus {
+      + .field-radio__label {
+        @include focus-visible;
+      }
+    }
+    &:disabled {
+      + .field-radio__label {
+        &:before {
+          box-shadow: inset 0 0 0 4px $base-color;
+          border-color: $darkened-color;
+          background: $darkened-color;
+        }
+      }
+    }
+    + .field-radio__label {
+      &:empty {
+        &:before {
+          margin-right: 0;
+        }
+      }
+    }
+  }
+
+  &--outline {
+    input[type='radio'] {
+      & + .field-radio__label {
+        border: var(--border-width-m) solid var(--color-gray-40);
+        height: 48px;
+        align-items: center;
+        border-radius: 5px;
+        color: var(--color-gray-10);
+        padding: 0 20px;
+
+        &::before {
+          top: 0;
+        }
+      }
+      &:checked {
+        + .field-radio__label {
+          border: 2px solid var(--color-blue-50);
+          color: var(--color-blue-50);
+        }
+      }
+      &:focus {
+        + .field-radio__label {
+          border-color: var(--color-blue-50);
+        }
+      }
+    }
+  }
+}

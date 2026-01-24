@@ -1,0 +1,126 @@
+.cart-receiving {
+  &__header {
+    display: grid;
+    grid-template-columns: repeat(2, 310px);
+    column-gap: 30px;
+
+    @include bp-down(1140px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include tablet {
+      grid-template-columns: repeat(2, 310px);
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      row-gap: var(--gap);
+    }
+  }
+
+  &__receiving-fieldset {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--gap);
+  }
+
+  &__receiving-fieldset-legend {
+    @include hide;
+
+    font-size: 16px;
+    margin-bottom: 8px;
+    line-height: 1;
+
+    @include mobile {
+      @include visually-hidden;
+    }
+  }
+
+  &__body {
+    padding-top: 30px;
+
+    &::before {
+      margin-bottom: 30px;
+      content: '';
+      display: block;
+      height: var(--border-width-s);
+      width: 100%;
+      background-color: var(--color-gray-30);
+    }
+  }
+
+  &__content {
+    display: grid;
+
+    &--delivery {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: var(--gap);
+      row-gap: var(--gap);
+
+      @include mobile {
+        grid-template-columns: initial;
+      }
+
+      .cart-receiving__field-textarea {
+        grid-column: 1/-1;
+      }
+    }
+
+    &--pickup {
+      grid-template-columns: 1fr 310px;
+      grid-template-rows: 320px;
+      column-gap: 30px;
+
+      @include bp-down(1140px) {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 20px;
+      }
+
+      @include tablet {
+        grid-template-columns: 1fr 310px;
+        column-gap: 40px;
+      }
+
+      @include mobile {
+        grid-template-columns: initial;
+        grid-template-rows: 300px 200px;
+        row-gap: 40px;
+      }
+    }
+
+    &:not(.is-active) {
+      display: none;
+    }
+  }
+
+  &__pickup-fieldset-wrapper {
+    direction: rtl;
+    overflow-y: auto;
+    padding-left: 14px;
+    height: 100%;
+  }
+
+  &__pickup-fieldset {
+    grid-column: 1/2;
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--gap);
+    direction: ltr;
+  }
+
+  &__pickup-description {
+    grid-column: 1/-1;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  &__pickup-map {
+    grid-column: 2/3;
+    background-color: #ccc;
+
+    @include mobile {
+      grid-column: 1/2;
+      grid-row: 2/3;
+    }
+  }
+}

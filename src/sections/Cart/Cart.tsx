@@ -3,6 +3,7 @@ import Section from '@/layouts/Section'
 import CartSection from '@/components/CartSection'
 import CartOrderSummary from '@/components/CartOrderSummary'
 import CartOrder from '@/components/CartOrder'
+import CartReceiving from '@/components/CartReceiving'
 import type { CartProps } from './types'
 
 import orderSummary from '@/assets/data/cart-order-summary.json'
@@ -35,7 +36,7 @@ export default (props: CartProps) => {
             }}
           />
 
-          <CartSection
+          <CartReceiving
             title="Способ получения"
             titleId="cart-receiving-title"
             stepId="2"
@@ -44,11 +45,7 @@ export default (props: CartProps) => {
               'data-js-cart-section': 'step-2',
               'data-js-cart-section-visited': false,
             }}
-          >
-            <div style={{ fontSize: '50px' }}>
-              <a href="/">CartReceiving</a>
-            </div>
-          </CartSection>
+          />
 
           <CartSection
             title="Способ оплаты"

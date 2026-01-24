@@ -8,8 +8,14 @@ enum CheckoutSteps {
   Step4 = 'step-4',
 }
 
+enum ReceivingMethod {
+  Delivery = 'delivery',
+  Pickup = 'pickup',
+}
+
 interface IState {
   currentStep: CheckoutSteps
+  receivingMethod: ReceivingMethod
 }
 
 class CartCheckoutFlow extends BaseComponent<IState> {
@@ -17,6 +23,12 @@ class CartCheckoutFlow extends BaseComponent<IState> {
   sectionElements: NodeListOf<HTMLElement> | null = null
   nextButtonElements: NodeListOf<HTMLButtonElement> | null = null
   prevButtonElements: NodeListOf<HTMLButtonElement> | null = null
+  receivingRadioButtonElements: NodeListOf<HTMLElement> | null = null
+  receivingContentElements: NodeListOf<HTMLElement> | null = null
+  pickupRadioButtonElements: NodeListOf<HTMLElement> | null = null
+  pickupContainerElement: HTMLElement | null = null
+
+  private lastStep: CheckoutSteps | null = null
 
   selectors = {
     root: '[data-js-cart]',
@@ -27,8 +39,12 @@ class CartCheckoutFlow extends BaseComponent<IState> {
     prevButton: '[data-js-cart-prev-button]',
     sectionVisited: '[data-js-cart-section-visited]',
     focusableElements:
-      'a[href], button, input, textarea, .select__button, [tabindex]:not([tabindex="-1"])',
+      'a[href], button, input, textarea, [data-js-select-button], [tabindex]:not([tabindex="-1"])',
     orderItem: '[data-js-cart-order-item]',
+    receivingRadioButton: '[data-js-cart-receiving-radio]',
+    receivingContent: '[data-js-cart-receiving-content]',
+    pickupRadioButton: '[data-js-cart-pickup-radio]',
+    pickupContainer: '[data-js-cart-pickup-container]',
   }
 
   stateClasses = {
@@ -51,6 +67,7 @@ class CartCheckoutFlow extends BaseComponent<IState> {
   constructor() {
     super({
       currentStep: CheckoutSteps.Step1,
+      receivingMethod: ReceivingMethod.Delivery,
     })
 
     this.rootElement = document.querySelector(this.selectors.root)
@@ -65,6 +82,18 @@ class CartCheckoutFlow extends BaseComponent<IState> {
     )
     this.prevButtonElements = this.rootElement.querySelectorAll(
       this.selectors.prevButton
+    )
+    this.receivingRadioButtonElements = this.rootElement.querySelectorAll(
+      this.selectors.receivingRadioButton
+    )
+    this.receivingContentElements = this.rootElement.querySelectorAll(
+      this.selectors.receivingContent
+    )
+    this.pickupRadioButtonElements = this.rootElement.querySelectorAll(
+      this.selectors.pickupRadioButton
+    )
+    this.pickupContainerElement = this.rootElement.querySelector(
+      this.selectors.pickupContainer
     )
 
     this.bindEvents()
@@ -119,16 +148,25 @@ class CartCheckoutFlow extends BaseComponent<IState> {
     }
   }
 
-  focusFirstElementInParent(
-    parentElement: HTMLElement,
-    shouldFocus: boolean
-  ): void {
+  updateReceivingUI(currentMethod: ReceivingMethod) {
+    this.receivingContentElements?.forEach((content) => {
+      const isVisible =
+        content.getAttribute(
+          getAttrNameFromSelector(this.selectors.receivingContent)
+        ) === currentMethod
+
+      content.classList.toggle(this.stateClasses.isActive, isVisible)
+      content.setAttribute('aria-hidden', isVisible ? 'false' : 'true')
+    })
+  }
+
+  focusFirstElementInParent(parentElement: HTMLElement): void {
     const focusableElements = parentElement.querySelectorAll<HTMLElement>(
       this.selectors.focusableElements
     )
     const firstFocusableEl = focusableElements[0]
 
-    if (shouldFocus && firstFocusableEl) {
+    if (firstFocusableEl) {
       firstFocusableEl.focus()
     }
   }
@@ -138,7 +176,8 @@ class CartCheckoutFlow extends BaseComponent<IState> {
   }
 
   updateUI(): void {
-    const { currentStep } = this.state
+    const { currentStep, receivingMethod } = this.state
+    const isStepChanged = this.lastStep !== currentStep
 
     this.sectionElements?.forEach((element, index, array) => {
       const body = element.querySelector<HTMLElement>(
@@ -175,8 +214,8 @@ class CartCheckoutFlow extends BaseComponent<IState> {
       this.updateNextButtonUI(element, array[index - 1], isCurrent)
       this.updatePrevButtonUI(element, isCurrent)
 
-      if (body) {
-        this.focusFirstElementInParent(body, isCurrent)
+      if (body && isCurrent && isStepChanged) {
+        this.focusFirstElementInParent(body)
       }
 
       if (isCurrent) {
@@ -186,6 +225,10 @@ class CartCheckoutFlow extends BaseComponent<IState> {
         )
       }
     })
+
+    this.updateReceivingUI(receivingMethod)
+
+    this.lastStep = currentStep
   }
 
   getCurrentStep(target: HTMLButtonElement): string {
@@ -223,12 +266,56 @@ class CartCheckoutFlow extends BaseComponent<IState> {
     this.state.currentStep = prevStep
   }
 
+  onToggleReceivingButtons = (event: Event) => {
+    const { value: selectedValue } = event.target as HTMLInputElement
+
+    this.state.receivingMethod = selectedValue as ReceivingMethod
+  }
+
+  onTogglePickupButtons = (event: Event) => {
+    const target = event.target as HTMLInputElement
+
+    const container = this.pickupContainerElement
+    const radioButton = event.currentTarget as HTMLInputElement
+    const isChecked = target.checked
+    const markerId = target.value
+
+    container?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center',
+    })
+
+    if (isChecked) {
+      radioButton?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+      })
+
+      const customEvent = new CustomEvent<{
+        markerId: string
+      }>('setViewToMarker', {
+        bubbles: true,
+        detail: {
+          markerId,
+        },
+      })
+
+      document.dispatchEvent(customEvent)
+    }
+  }
+
   bindEvents(): void {
     this.nextButtonElements?.forEach((element) => {
       element.addEventListener('click', this.onNextStep)
     })
     this.prevButtonElements?.forEach((element) => {
       element.addEventListener('click', this.onPrevStep)
+    })
+    this.receivingRadioButtonElements?.forEach((element) => {
+      element.addEventListener('change', this.onToggleReceivingButtons)
+    })
+    this.pickupRadioButtonElements?.forEach((element) => {
+      element.addEventListener('change', this.onTogglePickupButtons)
     })
   }
 }
