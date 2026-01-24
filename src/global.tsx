@@ -11,6 +11,8 @@ import '/node_modules/swiper/modules/effect-fade/effect-fade.scss'
 
 import 'nouislider/dist/nouislider.css'
 
+import 'leaflet/dist/leaflet.css'
+
 export default (props: GlobalProps) => {
   const { children, title, url } = props
 
