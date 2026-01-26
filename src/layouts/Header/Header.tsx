@@ -160,7 +160,10 @@ export default (props: HeaderProps) => {
 
             <ul
               id="catalog-menu-list"
-              className={clsx('header__catalog-menu', isHome && 'is-active')}
+              className={clsx(
+                'header__catalog-menu custom-scrollbar',
+                isHome && 'is-active'
+              )}
               aria-label="Список категорий товаров"
               data-js-dropdown-menu=""
             >

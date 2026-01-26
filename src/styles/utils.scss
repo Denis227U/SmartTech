@@ -38,3 +38,26 @@
   border: none;
   border-radius: var(--border-radius-m);
 }
+
+.custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+
+    /* фон */
+    &-track {
+      background: var(--color-blue-70);
+      border-radius: var(--border-radius-xs);
+    }
+
+    /* ползунок */
+    &-thumb {
+      background: var(--color-gray-30);
+      border-radius: var(--border-radius-xs);
+
+      @include hover {
+        background: var(--color-gray-10);
+      }
+    }
+  }
+}

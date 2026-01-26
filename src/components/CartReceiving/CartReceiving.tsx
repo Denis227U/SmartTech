@@ -117,7 +117,7 @@ export default (props: CartOrderProps) => {
             data-js-cart-receiving-content={`${RECEIVING_METHODS[1].value}`}
           >
             <div
-              className="cart-receiving__pickup-fieldset-wrapper"
+              className="cart-receiving__pickup-fieldset-wrapper custom-scrollbar"
               data-js-cart-pickup-container=""
             >
               <fieldset className="cart-receiving__pickup-fieldset">
