@@ -121,16 +121,11 @@
     );
 
     position: relative;
-    z-index: calc(var(--catalog-filters-overlay) + 1);
+    z-index: var(--overlay-dropdown);
 
     &-button {
       &.is-active {
         color: var(--color-blue-40);
-
-        // svg * {
-        //   fill: inherit;
-        //   stroke: inherit;
-        // }
       }
 
       @include hover {
@@ -141,8 +136,6 @@
     &-menu {
       @include hide;
 
-      // max-height: var(--height-catalog-container);
-      // overflow-y: auto;
       position: absolute;
       right: 0;
       padding: 0;
@@ -205,7 +198,7 @@
     --height-catalog-container: calc(524px + 10px * 2);
 
     position: relative;
-    z-index: calc(var(--catalog-filters-overlay) + 1);
+    z-index: var(--overlay-dropdown);
 
     &-button.button {
       padding-inline: 24px;
