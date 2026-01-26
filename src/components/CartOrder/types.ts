@@ -1,3 +1,4 @@
+import { BaseCartSectionProps } from '../CartSection/types'
 import { IProduct } from '../ProductCard/types'
 
 interface IOrderItem
@@ -5,12 +6,6 @@ interface IOrderItem
   count: number
 }
 
-export interface CartOrderProps {
-  title: string
-  titleId: string
-  stepId: string
-  nextStep: string
+export interface CartOrderProps extends BaseCartSectionProps {
   orders: IOrderItem[]
-  isActive?: boolean
-  extraAttrs: Record<string, string | boolean>
 }

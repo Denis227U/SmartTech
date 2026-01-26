@@ -1,13 +1,15 @@
-import './Cart.scss'
 import Section from '@/layouts/Section'
-import CartSection from '@/components/CartSection'
 import CartOrderSummary from '@/components/CartOrderSummary'
 import CartOrder from '@/components/CartOrder'
 import CartReceiving from '@/components/CartReceiving'
+import CartPayment from '@/components/CartPayment'
+import CartRecipient from '@/components/CartRecipient'
+import './Cart.scss'
 import type { CartProps } from './types'
 
 import orderSummary from '@/assets/data/cart-order-summary.json'
 import products from '@/assets/data/products.json'
+import paymentOptions from '@/assets/data/cart-payment.json'
 
 export default (props: CartProps) => {
   const { titleId, title } = props
@@ -47,22 +49,19 @@ export default (props: CartProps) => {
             }}
           />
 
-          <CartSection
+          <CartPayment
             title="Способ оплаты"
             titleId="cart-payment-title"
             stepId="3"
             nextStep="Получатель"
+            paymentOptions={paymentOptions}
             extraAttrs={{
               'data-js-cart-section': 'step-3',
               'data-js-cart-section-visited': false,
             }}
-          >
-            <div style={{ fontSize: '50px' }}>
-              <a href="/">CartPayment</a>
-            </div>
-          </CartSection>
+          />
 
-          <CartSection
+          <CartRecipient
             title="Получатель"
             titleId="cart-recipient-title"
             stepId="4"
@@ -71,11 +70,7 @@ export default (props: CartProps) => {
               'data-js-cart-section': 'step-4',
               'data-js-cart-section-visited': false,
             }}
-          >
-            <div style={{ fontSize: '50px' }}>
-              <a href="/">CartRecipient</a>
-            </div>
-          </CartSection>
+          />
 
           <div className="cart__sticky-wrapper">
             <CartOrderSummary

@@ -1,0 +1,9 @@
+.cart-payment {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 20px;
+
+  @include mobile {
+    grid-template-columns: initial;
+  }
+}
