@@ -1,5 +1,6 @@
 import getAttrNameFromSelector from '@/utils/getAttrNameFromSelector'
 import BaseComponent from './BaseComponent'
+import CartPreviewService from './CartPreviewService'
 
 enum CheckoutSteps {
   Step1 = 'step-1',
@@ -27,8 +28,10 @@ class CartCheckoutFlow extends BaseComponent<IState> {
   receivingContentElements: NodeListOf<HTMLElement> | null = null
   pickupRadioButtonElements: NodeListOf<HTMLElement> | null = null
   pickupContainerElement: HTMLElement | null = null
+  formElement: HTMLFormElement | null = null
+  previewElements: NodeListOf<HTMLElement> | null = null
 
-  private lastStep: CheckoutSteps | null = null
+  lastStep: CheckoutSteps | null = null
 
   selectors = {
     root: '[data-js-cart]',
@@ -45,6 +48,8 @@ class CartCheckoutFlow extends BaseComponent<IState> {
     receivingContent: '[data-js-cart-receiving-content]',
     pickupRadioButton: '[data-js-cart-pickup-radio]',
     pickupContainer: '[data-js-cart-pickup-container]',
+    form: '[data-js-cart-form]',
+    preview: '[data-js-cart-section-preview]',
   }
 
   stateClasses = {
@@ -62,6 +67,14 @@ class CartCheckoutFlow extends BaseComponent<IState> {
     step2: CheckoutSteps.Step2,
     step3: CheckoutSteps.Step3,
     step4: CheckoutSteps.Step4,
+  }
+
+  stepLeaveActions: Partial<
+    Record<CheckoutSteps, (section: HTMLElement) => void>
+  > = {
+    [CheckoutSteps.Step2]: (section) => this.printPreviewReceiving(section),
+    [CheckoutSteps.Step3]: (section) => this.printPreviewPayment(section),
+    [CheckoutSteps.Step4]: (section) => this.printPreviewRecipient(section),
   }
 
   constructor() {
@@ -95,8 +108,28 @@ class CartCheckoutFlow extends BaseComponent<IState> {
     this.pickupContainerElement = this.rootElement.querySelector(
       this.selectors.pickupContainer
     )
+    this.formElement = this.rootElement.querySelector(this.selectors.form)
+    this.previewElements = this.rootElement.querySelectorAll(
+      this.selectors.preview
+    )
 
+    this.init()
     this.bindEvents()
+  }
+
+  init(): void {
+    if (this.receivingContentElements) {
+      const receivengDisabledContent = [...this.receivingContentElements].find(
+        (content) =>
+          content.getAttribute(
+            getAttrNameFromSelector(this.selectors.receivingContent)
+          ) === ReceivingMethod.Pickup
+      )
+
+      if (receivengDisabledContent) {
+        this.toggleVisabilityElements(receivengDisabledContent, false)
+      }
+    }
   }
 
   updateNextButtonUI(
@@ -148,7 +181,17 @@ class CartCheckoutFlow extends BaseComponent<IState> {
     }
   }
 
-  updateReceivingUI(currentMethod: ReceivingMethod) {
+  toggleVisabilityElements(parent: HTMLElement, isVisible: boolean): void {
+    const inputs = parent.querySelectorAll<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >('input, select, textarea')
+
+    inputs.forEach((input) => {
+      input.disabled = !isVisible
+    })
+  }
+
+  updateReceivingUI(currentMethod: ReceivingMethod): void {
     this.receivingContentElements?.forEach((content) => {
       const isVisible =
         content.getAttribute(
@@ -157,6 +200,8 @@ class CartCheckoutFlow extends BaseComponent<IState> {
 
       content.classList.toggle(this.stateClasses.isActive, isVisible)
       content.setAttribute('aria-hidden', isVisible ? 'false' : 'true')
+
+      this.toggleVisabilityElements(content, isVisible)
     })
   }
 
@@ -171,8 +216,66 @@ class CartCheckoutFlow extends BaseComponent<IState> {
     }
   }
 
-  minimizeItems(element: HTMLElement, isCollapse: boolean) {
+  minimizeItems(element: HTMLElement, isCollapse: boolean): void {
     element.classList.toggle(this.stateClasses.isCollapse, isCollapse)
+  }
+
+  printPreviewReceiving(preview: HTMLElement): void {
+    if (!this.formElement) return
+
+    let previewTemplate: string = ''
+    const receivingMethod = this.formElement['cart-receiving'].value
+
+    if (receivingMethod === ReceivingMethod.Delivery) {
+      previewTemplate = CartPreviewService.getDeliveryReceivingTemplate(
+        this.formElement
+      )
+    } else if (receivingMethod === ReceivingMethod.Pickup) {
+      previewTemplate = CartPreviewService.getPickupReceivingTemplate(
+        this.formElement
+      )
+    }
+
+    preview.innerHTML = previewTemplate
+  }
+
+  printPreviewPayment(preview: HTMLElement): void {
+    if (!this.formElement) return
+
+    const previewTemplate = CartPreviewService.getPaymentTemplate(
+      this.formElement
+    )
+
+    preview.innerHTML = previewTemplate
+  }
+
+  printPreviewRecipient(preview: HTMLElement): void {
+    if (!this.formElement) return
+
+    const previewTemplate: string = CartPreviewService.getRecipientTemplate(
+      this.formElement
+    )
+
+    preview.innerHTML = previewTemplate
+  }
+
+  renderStepPreview(
+    section: HTMLElement,
+    preview: HTMLElement,
+    currentStep: CheckoutSteps
+  ): void {
+    const step = section.getAttribute(
+      getAttrNameFromSelector(this.selectors.section)
+    ) as CheckoutSteps
+
+    const isLeavingSection = this.lastStep === step && currentStep !== step
+
+    if (isLeavingSection) {
+      const action = this.stepLeaveActions[step]
+      if (action) {
+        action(preview)
+      }
+    }
   }
 
   updateUI(): void {
@@ -186,6 +289,7 @@ class CartCheckoutFlow extends BaseComponent<IState> {
       const header = element.querySelector<HTMLElement>(
         this.selectors.sectionHeader
       )
+      const preview = element.querySelector<HTMLElement>(this.selectors.preview)
       const isCurrent =
         element.getAttribute(
           getAttrNameFromSelector(this.selectors.section)
@@ -206,6 +310,7 @@ class CartCheckoutFlow extends BaseComponent<IState> {
         }
       } else {
         body?.classList.toggle(this.stateClasses.isActive, isCurrent)
+        preview?.classList.toggle(this.stateClasses.isActive, !isCurrent)
       }
 
       element.classList.toggle(this.stateClasses.isActive, isCurrent)
@@ -223,6 +328,10 @@ class CartCheckoutFlow extends BaseComponent<IState> {
           getAttrNameFromSelector(this.selectors.sectionVisited),
           'true'
         )
+      }
+
+      if (preview) {
+        this.renderStepPreview(element, preview, currentStep)
       }
     })
 
@@ -266,13 +375,13 @@ class CartCheckoutFlow extends BaseComponent<IState> {
     this.state.currentStep = prevStep
   }
 
-  onToggleReceivingButtons = (event: Event) => {
+  onToggleReceivingButtons = (event: Event): void => {
     const { value: selectedValue } = event.target as HTMLInputElement
 
     this.state.receivingMethod = selectedValue as ReceivingMethod
   }
 
-  onTogglePickupButtons = (event: Event) => {
+  onTogglePickupButtons = (event: Event): void => {
     const target = event.target as HTMLInputElement
 
     const container = this.pickupContainerElement

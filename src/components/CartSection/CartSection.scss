@@ -65,6 +65,35 @@
     }
   }
 
+  &-preview {
+    &.is-active {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    &:not(.is-active) {
+      display: none;
+    }
+
+    &-title {
+      font-weight: 500;
+      font-size: 24px;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    &-item {
+      font-size: 16px;
+      font-weight: 700;
+
+      & > span {
+        font-size: 18px;
+        font-weight: 400;
+      }
+    }
+  }
+
   &-button-step {
     width: 200px;
 

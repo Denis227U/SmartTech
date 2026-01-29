@@ -24,7 +24,12 @@ export default (props: CartProps) => {
   return (
     <Section title={title} titleId={titleId} TitleTag="h1" TitleClass="h2">
       <div className="cart" data-js-cart="">
-        <form action="/" className="cart__form" aria-labelledby={titleId}>
+        <form
+          action="/"
+          className="cart__form"
+          aria-labelledby={titleId}
+          data-js-cart-form=""
+        >
           <CartOrder
             title="Ваш заказ"
             titleId="cart-order-title"

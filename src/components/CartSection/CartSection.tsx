@@ -56,6 +56,11 @@ export default (props: CartSectionProps) => {
         >
           {children}
         </div>
+
+        <div
+          className="cart__section-preview"
+          data-js-cart-section-preview=""
+        ></div>
       </div>
 
       {!isLastStap && (
@@ -74,10 +79,6 @@ export default (props: CartSectionProps) => {
           Далее
         </Button>
       )}
-
-      {/* <footer className="cart__section-footer">
-
-      </footer> */}
     </section>
   )
 }
