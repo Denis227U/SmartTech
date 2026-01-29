@@ -25,6 +25,7 @@ export default (props: SelectProps) => {
       <select
         className="select__original-control field__control"
         id={selectId}
+        name={selectId}
         tabIndex={-1}
         disabled={disabled}
         data-js-select-original-control=""

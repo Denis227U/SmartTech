@@ -46,6 +46,7 @@ export default (props: FieldProps) => {
       <Component
         className="field__control"
         id={id}
+        name={id}
         type={type}
         placeholder={placeholder}
         required={isRequired}

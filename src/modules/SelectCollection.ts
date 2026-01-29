@@ -93,6 +93,7 @@ class Select extends BaseComponent<IState> {
 
     const updateOriginalControl = (): void => {
       this.originalControlElement.value = newSelectedOptionValue
+      this.originalControlElement.selectedIndex = currentOptionIndex
     }
 
     const updateButton = (): void => {
@@ -203,10 +204,11 @@ class Select extends BaseComponent<IState> {
     const isOptionClick = target.matches(this.selectors.option)
 
     if (isOptionClick) {
+      const index = [...this.optionElements].indexOf(target)
+
       this.state.selectedOptionElement = target
-      this.state.currentOptionIndex = [...this.optionElements].findIndex(
-        (optionElement) => optionElement === target
-      )
+      this.state.currentOptionIndex = index
+
       this.collapse()
     }
   }
