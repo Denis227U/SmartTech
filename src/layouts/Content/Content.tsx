@@ -1,11 +1,12 @@
 import ModalSignin from '@/sections/ModalSignin'
 import ModalSignup from '@/sections/ModalSignup'
 import ModalSearch from '@/sections/ModalSearch'
+import MobilePanel from '@/sections/MobilePanel'
 import './Content.scss'
 import type { TContentProps } from './types'
 
 export default (props: TContentProps) => {
-  const { children } = props
+  const { children, url } = props
 
   return (
     <>
@@ -14,6 +15,8 @@ export default (props: TContentProps) => {
       <ModalSignin />
       <ModalSignup />
       <ModalSearch />
+
+      <MobilePanel url={url} />
     </>
   )
 }

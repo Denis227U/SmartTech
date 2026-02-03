@@ -1,3 +1,5 @@
 import type { PropsWithChildren } from 'react'
 
-export type TContentProps = PropsWithChildren<object>
+export type TContentProps = PropsWithChildren<{
+  url: string
+}>

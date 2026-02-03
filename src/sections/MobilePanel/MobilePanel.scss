@@ -1,0 +1,182 @@
+.mobile-panel {
+  --panel-size: 64px;
+  --panel-color: #bfcbd6;
+  --panel-layer: 999;
+  --panel-backdrop-bg: color-mix(
+    in srgb,
+    var(--color-blue-40) 60%,
+    transparent 40%
+  );
+
+  @include tablet-above {
+    display: none;
+  }
+
+  &__nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    height: var(--panel-size);
+    background-color: var(--color-blue-40);
+    transform: translate(0, 0);
+    transition: transform 0.3s ease-in-out;
+
+    &.is-hidden {
+      transform: translate(0, 100%);
+    }
+  }
+
+  &__list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    column-gap: clamp(0px, calc(100vw * (5 / 33) - (1600px / 33)), 50px);
+  }
+
+  &__button {
+    @include square(var(--panel-size));
+
+    color: var(--panel-color);
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: 10px;
+    padding-inline: 0;
+    font-weight: normal;
+    font-size: 14px;
+
+    @include hover {
+      color: var(--color-white);
+    }
+
+    &.is-active {
+      color: var(--color-white);
+    }
+
+    span {
+      line-height: 1;
+    }
+  }
+
+  // -----dialog------
+
+  &__modal-backdrop {
+    background-color: var(--panel-backdrop-bg);
+    z-index: calc(var(--panel-layer) - 1);
+    position: fixed;
+    inset: 0 0 var(--panel-size);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.2s ease-out,
+      visibility 0.2s ease-out;
+
+    &.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  &__modal {
+    position: fixed;
+    z-index: var(--panel-layer);
+    bottom: var(--panel-size);
+    overflow-y: auto;
+    border: none;
+    padding: 50px;
+    width: calc(100vw - 40px);
+    max-width: 600px;
+    max-height: calc(95vh - var(--panel-size));
+    height: 100%;
+    border-radius: var(--border-radius-m) var(--border-radius-m) 0 0;
+    background-color: var(--color-blue-70);
+    // box-shadow: 0 4px 12px var(--bg-color-shadow);
+    /* Устанавливаем начальное состояние (скрыто) */
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+
+    @include mobile-s {
+      padding: 20px;
+    }
+
+    &::backdrop {
+      display: none;
+    }
+
+    &.is-active {
+      opacity: 1;
+      transform: translate(0px, 0%) scale(1);
+
+      &::backdrop {
+        display: none;
+      }
+    }
+
+    &-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      &:not(:last-child) {
+        margin-bottom: 30px;
+      }
+    }
+
+    &-close {
+      @include reset-button;
+
+      font-family: var(--font-family-times-symbol);
+      color: var(--color-red);
+      font-size: 22px;
+    }
+
+    &-content {
+      display: flex;
+      flex-direction: column;
+      row-gap: 20px;
+
+      &:not(.is-active) {
+        display: none;
+      }
+    }
+
+    &-search-form {
+      position: relative;
+
+      button[type='submit'] {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+      }
+    }
+  }
+
+  &__mobile-menu {
+    $mobmenu: &;
+
+    &-item {
+      & > * {
+        width: 100%;
+        justify-content: start;
+        column-gap: 10px;
+      }
+    }
+
+    &--more {
+      #{$mobmenu}-item {
+        border-bottom: var(--border-width-s) solid var(--color-gray-30);
+        height: 46px;
+      }
+
+      #{$mobmenu}-link {
+        height: 100%;
+        width: auto;
+        min-width: 50%;
+        display: inline-flex;
+        align-items: center;
+        font-size: 16px;
+        font-weight: 500;
+      }
+    }
+  }
+}

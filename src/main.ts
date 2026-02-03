@@ -8,6 +8,7 @@ import CartCheckoutFlow from '@/modules/CartCheckoutFlow'
 import CounterCollection from '@/modules/CounterCollection'
 import SelectCollection from '@/modules/SelectCollection'
 import MapCollection from '@/modules/MapCollection'
+import MobilePanelManager from '@/modules/MobilePanelManager'
 
 new DropdownCollection()
 new SliderCollection()
@@ -18,5 +19,6 @@ new CartCheckoutFlow()
 new CounterCollection()
 new SelectCollection()
 new MapCollection()
+new MobilePanelManager()
 
 defineScrollBarWidthCSSVar()
