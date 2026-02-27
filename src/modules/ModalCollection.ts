@@ -60,13 +60,14 @@ class Modal {
 
   onModalClose(isToggle?: boolean): void {
     this.rootElement.classList.remove(this.stateClasses.isActive)
-    if (!isToggle) {
-      document.documentElement.classList.remove(this.stateClasses.isLock)
-    }
 
     this.rootElement.addEventListener(
       'transitionend',
       () => {
+        if (!isToggle) {
+          document.documentElement.classList.remove(this.stateClasses.isLock)
+        }
+
         if (
           this.rootElement instanceof HTMLDialogElement &&
           this.rootElement.open

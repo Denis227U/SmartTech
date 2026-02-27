@@ -1,7 +1,7 @@
 html {
   --offset-right: calc(
     (
-        100vw - var(--container-width) -
+        100% - var(--container-width) -
           (var(--container-padding-x) * 2) - var(--scrollbar-width)
       ) /
       2

@@ -30,7 +30,7 @@ export default (props: HeaderProps) => {
 
         <Contacts className="header__contacts" />
 
-        <div className="header__actions">
+        <div className="header__actions" data-js-mobile-panel-header-actions="">
           <Button
             className="header__search-button"
             aria-haspopup="dialog"
@@ -40,7 +40,11 @@ export default (props: HeaderProps) => {
             <span>Поиск</span>
           </Button>
 
-          <nav className="header__user-menu" aria-label="Меню пользователя">
+          <nav
+            className="header__user-menu"
+            aria-label="Меню пользователя"
+            data-js-mobile-panel-user-menu=""
+          >
             <ul className="header__user-menu-list">
               {(userMenu satisfies IUserMenuItem[]).map(
                 ({ title, iconName, href, count }) => {
